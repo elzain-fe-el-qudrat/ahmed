@@ -145,16 +145,6 @@
    Header
    -------------------------------------------------------------------------- */
 
-.site-header {
-  position: sticky;
-  inset-block-start: 0;
-  z-index: 60;
-  background: var(--header-bg);
-  backdrop-filter: saturate(1.6) blur(14px);
-  -webkit-backdrop-filter: saturate(1.6) blur(14px);
-  border-block-end: 1px solid var(--border);
-}
-
 .header__inner {
   display: flex;
   align-items: center;
@@ -216,27 +206,6 @@
   margin-inline-start: auto;
 }
 
-.nav a {
-  padding: var(--sp-2) var(--sp-3);
-  border-radius: var(--r-md);
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  color: var(--ink-2);
-  text-decoration: none;
-  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
-}
-
-.nav a:hover {
-  background: var(--surface-sunken);
-  color: var(--ink);
-}
-
-.nav a[aria-current="page"] {
-  color: var(--ink);
-  font-weight: 600;
-  background: var(--surface-sunken);
-}
-
 .header__actions {
   display: flex;
   align-items: center;
@@ -284,10 +253,7 @@
     display: flex;
   }
 
-  .nav a {
-    padding: var(--sp-3);
-    font-size: var(--fs-md);
-  }
+  
 
   .nav-toggle {
     display: inline-flex;
@@ -303,28 +269,6 @@
    Phones: the seal sits above a centred column. From 900px the hero splits —
    copy and search on the reading side (right), the seal on the left.
    -------------------------------------------------------------------------- */
-
-.hero {
-  position: relative;
-  isolation: isolate;
-  background-image: var(--hero-wash);
-  border-block-end: 1px solid var(--border);
-  overflow: hidden;
-}
-
-/* A faint dot grid, faded out towards the reading side so it never sits
-   behind body copy. */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(var(--dots) 1.1px, transparent 1.4px);
-  background-size: 22px 22px;
-  -webkit-mask-image: radial-gradient(65% 85% at 18% 45%, #000, transparent 72%);
-  mask-image: radial-gradient(65% 85% at 18% 45%, #000, transparent 72%);
-  pointer-events: none;
-}
 
 .hero__inner {
   display: grid;
@@ -343,66 +287,6 @@
   min-width: 0;
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  padding: var(--sp-1) var(--sp-3);
-  margin-block-end: var(--sp-4);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-full);
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  color: var(--ink-2);
-  box-shadow: var(--shadow-1);
-}
-
-.eyebrow::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 0 3px var(--gold-soft);
-  flex: none;
-}
-
-.hero__title {
-  margin-block-end: var(--sp-4);
-  font-size: var(--fs-hero);
-  line-height: 1.22;
-  letter-spacing: -0.015em;
-}
-
-/* A gold marker stroke behind the key phrase rather than an underline, which
-   would collide with Arabic descenders. */
-.hero__title em {
-  font-style: normal;
-  color: var(--accent);
-  background-image: linear-gradient(var(--highlight), var(--highlight));
-  background-repeat: no-repeat;
-  background-size: 100% 0.3em;
-  background-position: 0 86%;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  padding-inline: 0.06em;
-}
-
-:root[data-theme="dark"] .hero__title em {
-  color: #f0a7af;
-}
-
-.hero__lead {
-  max-width: 52ch;
-  text-wrap: balance;
-  margin-inline: auto;
-  margin-block-end: var(--sp-6);
-  font-size: var(--fs-lg);
-  line-height: var(--lh-snug);
-  color: var(--ink-2);
-}
-
 /* ---- Seal (the logo) ------------------------------------------------------- */
 
 .hero__brand {
@@ -412,90 +296,9 @@
   padding-block-end: var(--sp-4);
 }
 
-.seal {
-  position: relative;
-  width: 116px;
-  aspect-ratio: 1;
-  max-width: 100%;
-  padding: 5px;
-  border-radius: 50%;
-  background: var(--seal-rim);
-  box-shadow: var(--seal-shadow);
-}
-
-.seal__img {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 1px var(--seal-line);
-}
-
-/* Orbit rings: one dashed and slowly turning, one solid hairline. Purely
-   decorative, and frozen by the reduced-motion rule in base.css. */
-.seal::before,
-.seal::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.seal::before {
-  inset: -12px;
-  border: 1.5px dashed var(--seal-line);
-  animation: orbit 90s linear infinite;
-}
-
-.seal::after {
-  inset: -24px;
-  border: 1px solid var(--seal-line);
-  opacity: 0.45;
-}
-
 @keyframes orbit {
   to {
     transform: rotate(360deg);
-  }
-}
-
-.seal__caption {
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline: -100%;
-  margin-inline: auto;
-  width: max-content;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-1);
-  padding: 3px var(--sp-3);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-full);
-  box-shadow: var(--shadow-2);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--ink);
-  white-space: nowrap;
-}
-
-.seal__caption span {
-  font-weight: 500;
-  color: var(--ink-3);
-}
-
-@media (min-width: 560px) and (max-width: 899px) {
-  .seal {
-    width: 148px;
-    padding: 7px;
-  }
-
-  .seal::before {
-    inset: -16px;
-  }
-
-  .seal::after {
-    inset: -32px;
   }
 }
 
@@ -514,9 +317,7 @@
     max-width: none;
   }
 
-  .hero__lead {
-    margin-inline: 0;
-  }
+  
 
   .hero__brand {
     order: 0;
@@ -524,44 +325,16 @@
     padding-block-end: var(--sp-6);
   }
 
-  .seal {
-    width: clamp(260px, 25vw, 330px);
-    padding: 10px;
-  }
+  
 
-  .seal::before {
-    inset: -22px;
-  }
+  
 
-  .seal::after {
-    inset: -44px;
-  }
+  
 
-  .seal__caption {
-    padding: var(--sp-2) var(--sp-4);
-    font-size: var(--fs-sm);
-  }
+  
 }
 
 /* ---- Search --------------------------------------------------------------- */
-
-.search {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  padding: 6px;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-3), var(--shadow-1);
-  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
-}
-
-.search:focus-within {
-  border-color: var(--focus);
-  box-shadow: var(--shadow-3), 0 0 0 4px var(--focus-halo);
-}
 
 .search__icon {
   flex: none;
@@ -602,12 +375,6 @@
   border-radius: 12px;
 }
 
-.hero__hint {
-  margin-block-start: var(--sp-3);
-  font-size: var(--fs-xs);
-  color: var(--ink-3);
-}
-
 kbd {
   display: inline-block;
   min-width: 20px;
@@ -624,74 +391,6 @@ kbd {
 }
 
 /* ---- Hero stats ----------------------------------------------------------- */
-
-.hero__stats {
-  display: grid;
-  /* Four figures: two per row on a phone, one row from the tablet up. */
-  grid-template-columns: repeat(2, auto);
-  justify-content: center;
-  row-gap: var(--sp-3);
-  margin-block-start: var(--sp-6);
-}
-
-@media (min-width: 620px) {
-  .hero__stats {
-    grid-template-columns: repeat(4, auto);
-    row-gap: 0;
-  }
-}
-
-.hero__stats li {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding-inline: clamp(var(--sp-3), 3vw, var(--sp-6));
-  font-size: var(--fs-xs);
-  line-height: 1.4;
-  color: var(--ink-3);
-}
-
-.hero__stats li + li {
-  border-inline-start: 1px solid var(--border-strong);
-}
-
-/* While the figures sit two per row, the one that opens a row must not carry
-   a divider — it would hang off the left edge with nothing beside it. */
-@media (max-width: 619px) {
-  .hero__stats li:nth-child(odd) {
-    border-inline-start: 0;
-  }
-}
-
-/* The shortlist is the figure worth reading twice. */
-.hero__stats-key b {
-  color: var(--accent-tint-ink);
-}
-
-.hero__stats b {
-  font-size: var(--fs-2xl);
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--ink);
-  letter-spacing: -0.02em;
-}
-
-/* The date is a phrase, not a figure — keep it from dwarfing the counts. */
-.hero__stats li:last-child b {
-  font-size: var(--fs-lg);
-  line-height: 1.75;
-}
-
-@media (min-width: 900px) {
-  .hero__stats {
-    justify-content: start;
-    margin-block-start: var(--sp-8);
-  }
-
-  .hero__stats li:first-child {
-    padding-inline-start: 0;
-  }
-}
 
 /* --------------------------------------------------------------------------
    Quick access
@@ -723,19 +422,19 @@ kbd {
   align-items: center;
   gap: var(--sp-3);
   padding: var(--sp-3) var(--sp-4);
-  min-height: 76px;
+  min-height: 78px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-2);
   text-align: start;
   text-decoration: none;
-  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur-slow) var(--ease),
     transform var(--dur) var(--ease);
 }
 
 .tile:hover {
-  border-color: var(--border-strong);
+  border-color: color-mix(in srgb, var(--gold) 46%, var(--border));
   box-shadow: var(--shadow-3);
   transform: translateY(-2px);
 }
@@ -1341,14 +1040,14 @@ a.tile:not([href]) {
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-1);
-  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur-slow) var(--ease),
     transform var(--dur) var(--ease);
 }
 
 .card:hover {
-  border-color: var(--border-strong);
+  border-color: color-mix(in srgb, var(--gold) 42%, var(--border));
   box-shadow: var(--shadow-2);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
 .card:focus-within {
@@ -1399,24 +1098,29 @@ a.tile:not([href]) {
 
 .card__number {
   display: inline-flex;
-  align-items: baseline;
-  gap: 5px;
+  align-items: center;
+  gap: 7px;
   font-size: var(--fs-xs);
   font-weight: 500;
   color: var(--ink-3);
 }
 
 .card__number b {
-  font-size: var(--fs-xl);
-  line-height: 1.2;
+  min-width: 2.5em;
+  padding: 2px 9px;
+  border-radius: 9px;
+  background: var(--navy-700);
+  font-size: var(--fs-md);
   font-weight: 700;
-  color: var(--ink);
+  line-height: 1.5;
+  color: var(--gold-200);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
+  text-align: center;
 }
 
 .card--done .card__number b {
-  color: var(--gold-ink);
+  background: var(--gold-700);
+  color: #fff;
 }
 
 .card__flags {
@@ -1995,12 +1699,6 @@ a.tile:not([href]) {
   margin-block-start: var(--sp-3);
 }
 
-.page-head {
-  padding-block: clamp(var(--sp-8), 4vw, var(--sp-10));
-  background-image: var(--hero-wash);
-  border-block-end: 1px solid var(--border);
-}
-
 .breadcrumb {
   display: flex;
   align-items: center;
@@ -2041,72 +1739,6 @@ a.tile:not([href]) {
 /* --------------------------------------------------------------------------
    Footer
    -------------------------------------------------------------------------- */
-
-.site-footer {
-  margin-block-start: var(--sp-12);
-  padding-block: var(--sp-8);
-  background: var(--bg-alt);
-  border-block-start: 1px solid var(--border);
-}
-
-.footer__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--sp-4) var(--sp-6);
-}
-
-.footer__brand {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-}
-
-.footer__brand img {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 1px var(--seal-line), var(--shadow-2);
-}
-
-.footer__name {
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.footer__sub {
-  font-size: var(--fs-xs);
-  color: var(--ink-3);
-}
-
-.footer__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-4);
-  margin-inline-start: auto;
-  font-size: var(--fs-sm);
-}
-
-.footer__links a {
-  color: var(--ink-2);
-  text-decoration: none;
-  border-radius: 4px;
-}
-
-.footer__links a:hover {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.footer__legal {
-  width: 100%;
-  padding-block-start: var(--sp-4);
-  border-block-start: 1px solid var(--border);
-  font-size: var(--fs-xs);
-  color: var(--ink-3);
-}
 
 /* --------------------------------------------------------------------------
    Utilities
@@ -2193,20 +1825,6 @@ a.tile:not([href]) {
 /* --------------------------------------------------------------------------
    Search: compact behaviour on small screens
    -------------------------------------------------------------------------- */
-
-.hero__hint {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: var(--sp-2);
-}
-
-@media (min-width: 900px) {
-  .hero__hint {
-    justify-content: flex-start;
-  }
-}
 
 /* Results update as you type, so on a phone the submit button collapses to its
    icon rather than eating a third of the field. */
@@ -2353,12 +1971,6 @@ a.tile:not([href]) {
   background: linear-gradient(var(--gold), var(--accent));
 }
 
-.teacher {
-  padding-block: clamp(var(--sp-10), 6vw, var(--sp-16));
-  background: var(--bg-alt);
-  border-block-start: 1px solid var(--border);
-}
-
 .teacher__inner {
   display: grid;
   gap: clamp(var(--sp-6), 4vw, var(--sp-10));
@@ -2431,42 +2043,9 @@ a.tile:not([href]) {
     gap: var(--sp-2);
   }
 
-  .credential {
-    padding: var(--sp-3);
-  }
+  
 
-  .credential__icon {
-    width: 36px;
-    height: 36px;
-    margin-block-end: var(--sp-2);
-  }
-}
-
-.credential {
-  padding: var(--sp-4);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-1);
-  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
-    transform var(--dur) var(--ease);
-}
-
-.credential:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-2);
-  transform: translateY(-2px);
-}
-
-.credential__icon {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  margin-block-end: var(--sp-3);
-  border-radius: 12px;
-  background: var(--gold-soft);
-  color: var(--gold-ink);
+  
 }
 
 .credential__title {
@@ -2483,26 +2062,6 @@ a.tile:not([href]) {
 }
 
 /* ---- Profile page header --------------------------------------------------- */
-
-.profile {
-  position: relative;
-  isolation: isolate;
-  background-image: var(--hero-wash);
-  border-block-end: 1px solid var(--border);
-  overflow: hidden;
-}
-
-.profile::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(var(--dots) 1.1px, transparent 1.4px);
-  background-size: 22px 22px;
-  -webkit-mask-image: radial-gradient(60% 85% at 18% 45%, #000, transparent 72%);
-  mask-image: radial-gradient(60% 85% at 18% 45%, #000, transparent 72%);
-  pointer-events: none;
-}
 
 .profile__inner {
   display: grid;
@@ -2523,23 +2082,6 @@ a.tile:not([href]) {
   font-size: var(--fs-hero);
   line-height: 1.22;
   letter-spacing: -0.015em;
-}
-
-.profile__role {
-  margin-block-end: var(--sp-4);
-  font-size: var(--fs-lg);
-  font-weight: 600;
-  line-height: var(--lh-snug);
-  color: var(--gold-ink);
-}
-
-.profile__lead {
-  max-width: 56ch;
-  margin-inline: auto;
-  font-size: var(--fs-lg);
-  line-height: var(--lh-snug);
-  color: var(--ink-2);
-  text-wrap: balance;
 }
 
 .profile__actions {
@@ -2575,9 +2117,7 @@ a.tile:not([href]) {
     max-width: none;
   }
 
-  .profile__lead {
-    margin-inline: 0;
-  }
+  
 
   .profile__actions {
     justify-content: flex-start;
@@ -2593,10 +2133,7 @@ a.tile:not([href]) {
     justify-content: flex-start;
   }
 
-  .profile .seal {
-    width: clamp(240px, 22vw, 300px);
-    padding: 10px;
-  }
+  
 }
 
 /* ---- Story + pull quote ----------------------------------------------------- */
@@ -2806,43 +2343,9 @@ a.tile:not([href]) {
   color: var(--wa-icon);
 }
 
-.contact-card {
-  display: grid;
-  gap: var(--sp-5) var(--sp-8);
-  align-items: center;
-  padding: clamp(var(--sp-5), 4vw, var(--sp-10));
-  background: linear-gradient(150deg, var(--surface-2), var(--surface));
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-xl);
-  box-shadow: var(--shadow-2);
-  text-align: center;
-  justify-items: center;
-}
-
-@media (min-width: 720px) {
-  .contact-card {
-    grid-template-columns: auto minmax(0, 1fr);
-    text-align: start;
-    justify-items: stretch;
-  }
-}
-
-.contact-card__avatar {
-  width: clamp(112px, 14vw, 148px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px var(--seal-line), var(--shadow-2);
-}
-
 .contact-card__title {
   margin-block-end: var(--sp-2);
   font-size: var(--fs-2xl);
-}
-
-.contact-card__lead {
-  max-width: 58ch;
-  color: var(--ink-2);
-  line-height: var(--lh-snug);
 }
 
 .section__note {
@@ -2851,30 +2354,6 @@ a.tile:not([href]) {
   font-size: var(--fs-xs);
   line-height: var(--lh-normal);
   color: var(--ink-3);
-}
-
-.contact-card__phone {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  margin-block-start: var(--sp-3);
-  font-size: var(--fs-xl);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--gold);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
-}
-
-.contact-card__phone:hover {
-  color: var(--accent);
-  text-decoration-color: currentColor;
-}
-
-.contact-card__phone .icon {
-  color: var(--gold-ink);
 }
 
 .contact-card__actions {
@@ -2891,79 +2370,9 @@ a.tile:not([href]) {
   }
 }
 
-/* Footer contact row */
-.footer__contact {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-3) var(--sp-4);
-  width: 100%;
-  font-size: var(--fs-sm);
-}
-
-.footer__contact a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding-block: var(--sp-1);
-  color: var(--ink-2);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-  text-underline-offset: 3px;
-  border-radius: 4px;
-}
-
-.footer__contact a:hover {
-  color: var(--ink);
-  text-decoration-color: currentColor;
-}
-
-.footer__contact .icon {
-  width: 18px;
-  height: 18px;
-}
-
-.footer__contact a[data-kind="whatsapp"] .icon {
-  color: var(--wa-icon);
-}
-
 /* --------------------------------------------------------------------------
    Teacher-first layout: byline, photo in the home section, profile header
    -------------------------------------------------------------------------- */
-
-/* "إعداد الأستاذ أحمد طلعت" under the home headline. */
-.hero__byline {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--sp-3);
-  margin-block-end: var(--sp-4);
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-  color: var(--ink-2);
-  text-align: start;
-}
-
-.hero__byline-avatar {
-  width: 46px;
-  height: 46px;
-  flex: none;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--seal-line), var(--shadow-1);
-}
-
-.hero__byline a {
-  color: var(--ink);
-  font-weight: 700;
-  text-underline-offset: 3px;
-}
-
-@media (min-width: 900px) {
-  .hero__byline {
-    justify-content: flex-start;
-  }
-}
 
 /* Home section: text and photo side by side, credentials across the bottom. */
 .teacher__photo {
@@ -3000,15 +2409,6 @@ a.tile:not([href]) {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-2);
-}
-
-/* Profile page: the name carries his title. */
-.profile__name-role {
-  display: block;
-  margin-block-start: var(--sp-2);
-  font-size: var(--fs-2xl);
-  font-weight: 700;
-  color: var(--accent);
 }
 
 .profile__brand {
@@ -3049,4 +2449,1192 @@ a.tile:not([href]) {
     width: 38px;
     height: 38px;
   }
+}
+
+/* ==========================================================================
+   The stage, the paper and the gold
+   --------------------------------------------------------------------------
+   The brand mark is burgundy and gold on deep navy, so the site is built the
+   same way: the hero, the page heads, the contact band and the footer stand on
+   the navy stage (--navy-stage, identical in both themes), and everything a
+   student works with — search results, cards, filters — stays on paper.
+   Gold is never a surface: it is a rim, a hairline or a figure.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 60;
+  background: var(--header-bg);
+  backdrop-filter: saturate(1.6) blur(14px);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  /* A burgundy–gold thread across the very top: the mark's two colours. */
+  border-block-start: 3px solid;
+  border-image: linear-gradient(90deg, var(--wine-700), var(--gold-400) 50%, var(--wine-700)) 1;
+  box-shadow: 0 1px 0 var(--border), 0 14px 30px -24px rgba(24, 34, 52, 0.55);
+}
+
+.nav a {
+  position: relative;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md);
+  font-size: var(--fs-md);
+  font-weight: 500;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+
+/* The current page is underlined in gold rather than boxed in grey. */
+.nav a::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--sp-3);
+  inset-block-end: 1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform var(--dur-slow) var(--ease);
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.nav a:hover::after,
+.nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@media (max-width: 719px) {
+  .nav a {
+    padding: var(--sp-3);
+  }
+
+  /* In the dropdown panel the row itself is the indicator. */
+  .nav a::after {
+    display: none;
+  }
+
+  .nav a:hover,
+  .nav a[aria-current="page"] {
+    background: var(--surface-sunken);
+  }
+}
+
+/* WhatsApp in the header: an icon on a phone, a labelled pill once there is
+   room — it is the one thing a parent opening the site is looking for. */
+.header__cta {
+  text-decoration: none;
+}
+
+.header__cta-label {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .header__cta {
+    width: auto;
+    gap: var(--sp-2);
+    padding-inline: var(--sp-3) var(--sp-4);
+    border-radius: var(--r-full);
+    background: var(--wa);
+    color: #fff;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    box-shadow: 0 10px 20px -14px rgba(15, 122, 69, 0.9);
+  }
+
+  .header__cta:hover {
+    background: var(--wa-hover);
+    color: #fff;
+  }
+
+  .header__cta-label {
+    display: inline;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Ornaments
+   -------------------------------------------------------------------------- */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-3);
+  margin-block-end: var(--sp-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--ink-2);
+  box-shadow: var(--shadow-1);
+}
+
+/* A gold lozenge, the same one that centres every rule on the site. */
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 1px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.on-stage .eyebrow {
+  background: var(--on-navy-glass);
+  border-color: var(--on-navy-line-strong);
+  color: var(--gold-200);
+  box-shadow: none;
+}
+
+.on-stage .eyebrow::before {
+  background: var(--gold-300);
+}
+
+/* Hairline · lozenge · hairline. */
+.rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  margin-block-start: var(--sp-3);
+}
+
+.rule::before,
+.rule::after {
+  content: "";
+  width: clamp(44px, 10vw, 96px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.rule::after {
+  transform: scaleX(-1);
+}
+
+.rule i {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 1px;
+  background: var(--metal);
+  transform: rotate(45deg);
+}
+
+.section-head {
+  margin-block-end: clamp(var(--sp-6), 4vw, var(--sp-10));
+  text-align: center;
+}
+
+.section-head .eyebrow {
+  margin-block-end: var(--sp-3);
+}
+
+.section-head h2 {
+  font-size: var(--fs-display);
+  line-height: 1.25;
+}
+
+.section-head__lead {
+  max-width: 60ch;
+  margin: var(--sp-4) auto 0;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+  color: var(--ink-2);
+}
+
+/* --------------------------------------------------------------------------
+   The stage (shared by the home hero, the profile header and the page heads)
+   -------------------------------------------------------------------------- */
+
+.on-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--navy-stage);
+  color: var(--on-navy);
+}
+
+/* The star lattice, kept to the side the portrait stands on so it never sits
+   behind body copy. Physical coordinates on purpose: the portrait is on the
+   left in this RTL layout. */
+.on-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--lattice);
+  background-size: 96px 96px;
+  opacity: 0.12;
+  -webkit-mask-image: radial-gradient(70% 95% at 14% 42%, #000 8%, transparent 76%);
+  mask-image: radial-gradient(70% 95% at 14% 42%, #000 8%, transparent 76%);
+  pointer-events: none;
+}
+
+/* A gold hairline closes the stage where it meets the paper. */
+.on-stage::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: 1px;
+  background: var(--hairline);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.on-stage kbd {
+  background: var(--on-navy-glass);
+  border-color: var(--on-navy-line-strong);
+  color: var(--on-navy-2);
+}
+
+.on-stage .breadcrumb {
+  color: var(--on-navy-3);
+}
+
+.on-stage .breadcrumb a:hover {
+  color: var(--on-navy);
+}
+
+/* --------------------------------------------------------------------------
+   Home hero
+   -------------------------------------------------------------------------- */
+
+.hero__title {
+  margin-block-end: var(--sp-4);
+  font-size: var(--fs-hero);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--on-navy);
+}
+
+/* His name in brushed gold. The block padding widens the painted area so the
+   clipped gradient still covers Arabic descenders. */
+.hero__title em {
+  font-style: normal;
+  padding-block: 0.16em;
+  color: var(--gold-300);
+  background: linear-gradient(100deg, #f3e4c6 0%, #c9a16f 42%, #ecdcc0 78%, #c9a16f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (forced-colors: active) {
+  .hero__title em {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+.hero__byline {
+  margin-block-end: var(--sp-4);
+  font-size: var(--fs-md);
+  line-height: 1.6;
+  color: var(--on-navy-2);
+}
+
+.hero__byline a {
+  color: var(--on-navy);
+  font-weight: 700;
+  text-decoration-color: var(--gold-400);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.hero__lead {
+  max-width: 52ch;
+  margin-inline: auto;
+  margin-block-end: var(--sp-6);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+  color: var(--on-navy-2);
+  text-wrap: balance;
+}
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 7px;
+  background: var(--surface);
+  border: 1px solid var(--on-navy-line-strong);
+  border-radius: var(--r-lg);
+  box-shadow: 0 28px 56px -24px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.18);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.search:focus-within {
+  border-color: var(--gold-400);
+  box-shadow: 0 28px 56px -24px rgba(0, 0, 0, 0.7), 0 0 0 4px rgba(220, 193, 152, 0.32);
+}
+
+.hero__hint {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-block-start: var(--sp-3);
+  font-size: var(--fs-xs);
+  color: var(--on-navy-3);
+}
+
+/* Four figures in one glass strip: two per row on a phone, one row above. */
+.hero__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block-start: var(--sp-6);
+  background: var(--on-navy-glass);
+  border: 1px solid var(--on-navy-line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.hero__stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--sp-3) var(--sp-4);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  color: var(--on-navy-3);
+}
+
+.hero__stats li:nth-child(even) {
+  border-inline-start: 1px solid var(--on-navy-line);
+}
+
+.hero__stats li:nth-child(n + 3) {
+  border-block-start: 1px solid var(--on-navy-line);
+}
+
+.hero__stats b {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--on-navy);
+}
+
+/* The shortlist is the figure worth reading twice. */
+.hero__stats-key b {
+  color: var(--gold-300);
+}
+
+/* The date is a phrase, not a figure — keep it from dwarfing the counts. */
+.hero__stats li:last-child b {
+  font-size: var(--fs-lg);
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+@media (min-width: 620px) {
+  .hero__stats {
+    grid-template-columns: repeat(4, auto);
+  }
+
+  .hero__stats li {
+    padding-inline: clamp(var(--sp-4), 2.4vw, var(--sp-6));
+  }
+
+  .hero__stats li:nth-child(n) {
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--on-navy-line);
+  }
+
+  .hero__stats li:first-child {
+    border-inline-start: 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero__hint {
+    justify-content: flex-start;
+  }
+
+  .hero__lead {
+    margin-inline: 0;
+  }
+
+  .hero__stats {
+    width: fit-content;
+    margin-block-start: var(--sp-8);
+  }
+}
+
+/* ---- The portrait --------------------------------------------------------- */
+
+/* A warm light behind him, so the navy suit separates from the navy stage. */
+.hero__brand::before {
+  content: "";
+  position: absolute;
+  inset: -22%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(201, 161, 111, 0.24), transparent 72%);
+  pointer-events: none;
+}
+
+.seal {
+  position: relative;
+  width: 124px;
+  aspect-ratio: 1;
+  max-width: 100%;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--metal);
+  box-shadow: 0 30px 60px -26px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* A navy gap between the photo and the gold rim, as on a struck medal. */
+.seal__img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #162036;
+}
+
+/* Orbit rings: one dashed and slowly turning, one solid hairline. Purely
+   decorative, and frozen by the reduced-motion rule in base.css. */
+.seal::before,
+.seal::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.seal::before {
+  inset: -12px;
+  border: 1.5px dashed var(--on-navy-line-strong);
+  animation: orbit 90s linear infinite;
+}
+
+.seal::after {
+  inset: -24px;
+  border: 1px solid var(--on-navy-line);
+}
+
+.seal__caption {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: -100%;
+  margin-inline: auto;
+  width: max-content;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 4px var(--sp-3);
+  background: var(--surface);
+  border: 1px solid var(--gold-400);
+  border-radius: var(--r-full);
+  box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.7);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.seal__caption span {
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+@media (min-width: 560px) and (max-width: 899px) {
+  .seal {
+    width: 156px;
+    padding: 5px;
+  }
+
+  .seal::before {
+    inset: -16px;
+  }
+
+  .seal::after {
+    inset: -32px;
+  }
+}
+
+@media (min-width: 900px) {
+  .seal {
+    width: clamp(270px, 26vw, 340px);
+    padding: 6px;
+  }
+
+  .seal__img {
+    border-width: 5px;
+  }
+
+  .seal::before {
+    inset: -22px;
+  }
+
+  .seal::after {
+    inset: -44px;
+  }
+
+  .seal__caption {
+    padding: var(--sp-2) var(--sp-5);
+    font-size: var(--fs-sm);
+  }
+}
+
+:root[data-theme="dark"] .card__number b {
+  background: var(--surface-2);
+  color: var(--gold-ink);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+:root[data-theme="dark"] .card--done .card__number b {
+  background: var(--gold);
+  color: var(--navy-900);
+  box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   FAQ
+   Native <details>: every answer is in the HTML a crawler receives, and the
+   accordion works with the keyboard and without script.
+   -------------------------------------------------------------------------- */
+
+.faq__list {
+  display: grid;
+  gap: var(--sp-3);
+  max-width: 840px;
+  margin-inline: auto;
+}
+
+.faq__item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur-slow) var(--ease);
+}
+
+.faq__item:hover {
+  border-color: var(--border-strong);
+}
+
+.faq__item[open] {
+  border-color: color-mix(in srgb, var(--gold) 50%, var(--border));
+  box-shadow: var(--shadow-2);
+}
+
+.faq__item summary {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+  border-radius: var(--r-lg);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__item summary h3 {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* A gold chevron that turns over when the answer opens. */
+.faq__item summary::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  flex: none;
+  margin-block-end: 4px;
+  /* Physical sides on purpose: logical ones would turn the chevron sideways
+     in RTL. */
+  border-right: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  transform: rotate(45deg);
+  transition: transform var(--dur-slow) var(--ease);
+}
+
+.faq__item[open] summary::after {
+  margin-block-end: -4px;
+  transform: rotate(-135deg);
+}
+
+.faq__a {
+  padding: 0 var(--sp-5) var(--sp-5);
+  max-width: 72ch;
+  color: var(--ink-2);
+}
+
+.faq__a p + p {
+  margin-block-start: var(--sp-3);
+}
+
+.faq__a a {
+  color: var(--accent-tint-ink);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   The teacher band (home) and the credential cards
+   -------------------------------------------------------------------------- */
+
+.teacher {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(var(--sp-10), 6vw, var(--sp-16));
+  background: linear-gradient(180deg, var(--bg-alt), var(--bg));
+  border-block-start: 1px solid var(--border);
+}
+
+.teacher::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--lattice);
+  background-size: 96px 96px;
+  opacity: 0.5;
+  -webkit-mask-image: radial-gradient(55% 80% at 12% 30%, #000, transparent 75%);
+  mask-image: radial-gradient(55% 80% at 12% 30%, #000, transparent 75%);
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .teacher::before {
+  opacity: 0.1;
+}
+
+.credential {
+  position: relative;
+  padding: var(--sp-5) var(--sp-4) var(--sp-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur-slow) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+/* A gold hairline across the top edge of each credential. */
+.credential::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline: var(--sp-5);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--hairline);
+}
+
+.credential:hover {
+  border-color: color-mix(in srgb, var(--gold) 42%, var(--border));
+  box-shadow: var(--shadow-2);
+  transform: translateY(-3px);
+}
+
+.credential__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-block-end: var(--sp-3);
+  border-radius: 14px;
+  background: var(--strong-bg);
+  color: var(--strong-icon);
+  box-shadow: inset 0 0 0 1px rgba(221, 180, 120, 0.32), var(--shadow-2);
+}
+
+@media (max-width: 559px) {
+  .credential {
+    padding: var(--sp-4) var(--sp-3) var(--sp-3);
+  }
+
+  .credential__icon {
+    width: 38px;
+    height: 38px;
+    margin-block-end: var(--sp-2);
+    border-radius: 12px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Profile header and page heads (on the stage)
+   -------------------------------------------------------------------------- */
+
+.profile__name {
+  color: var(--on-navy);
+}
+
+.profile__name-role {
+  display: block;
+  width: fit-content;
+  margin-block-start: var(--sp-2);
+  margin-inline: auto;
+  padding-block: 0.14em;
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--gold-300);
+  background: linear-gradient(100deg, #f3e4c6 0%, #c9a16f 50%, #ecdcc0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (forced-colors: active) {
+  .profile__name-role {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+.profile__role {
+  margin-block-end: var(--sp-4);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+  color: var(--gold-200);
+}
+
+.profile__lead {
+  max-width: 56ch;
+  margin-inline: auto;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+  color: var(--on-navy-2);
+  text-wrap: balance;
+}
+
+.profile .profile__lead strong {
+  color: var(--on-navy);
+}
+
+@media (min-width: 900px) {
+  .profile__name-role,
+  .profile__lead {
+    margin-inline: 0;
+  }
+}
+
+/* The arch is navy too, so on the stage it takes a lighter field and a gold
+   edge to stand apart from it. */
+.on-stage .arch {
+  background: var(--stage-lift);
+  box-shadow: 0 0 0 1px var(--on-navy-line-strong), 0 34px 64px -30px rgba(0, 0, 0, 0.85);
+}
+
+.on-stage .portrait__orbit {
+  border-color: var(--on-navy-line-strong);
+}
+
+.on-stage .portrait__caption {
+  border-color: var(--gold-400);
+}
+
+.page-head {
+  padding-block: clamp(var(--sp-8), 5vw, var(--sp-12));
+}
+
+.page-head h1 {
+  font-size: var(--fs-hero);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--on-navy);
+}
+
+.page-head__lead {
+  max-width: 62ch;
+  margin-block-start: var(--sp-3);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+  color: var(--on-navy-2);
+}
+
+/* --------------------------------------------------------------------------
+   Contact band — the one call to action a parent needs, on the stage
+   -------------------------------------------------------------------------- */
+
+.contact-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: var(--sp-5) var(--sp-8);
+  align-items: center;
+  justify-items: center;
+  padding: clamp(var(--sp-6), 4vw, var(--sp-10));
+  background: var(--navy-stage);
+  border: 1px solid var(--on-navy-line-strong);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-3);
+  color: var(--on-navy);
+  text-align: center;
+}
+
+.contact-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--lattice);
+  background-size: 96px 96px;
+  opacity: 0.1;
+  -webkit-mask-image: radial-gradient(60% 120% at 8% 50%, #000, transparent 75%);
+  mask-image: radial-gradient(60% 120% at 8% 50%, #000, transparent 75%);
+  pointer-events: none;
+}
+
+@media (min-width: 720px) {
+  .contact-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: stretch;
+    text-align: start;
+  }
+}
+
+.contact-card__avatar {
+  width: clamp(112px, 14vw, 152px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #162036, 0 0 0 6px var(--gold-400), 0 24px 44px -20px rgba(0, 0, 0, 0.8);
+}
+
+.contact-card__lead {
+  max-width: 58ch;
+  color: var(--on-navy-2);
+  line-height: var(--lh-snug);
+}
+
+.contact-card__phone {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-block-start: var(--sp-3);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--on-navy);
+  text-decoration: underline;
+  text-decoration-color: var(--gold-400);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
+
+.contact-card__phone:hover {
+  color: var(--gold-200);
+}
+
+.contact-card__phone .icon {
+  color: var(--gold-300);
+}
+
+/* --------------------------------------------------------------------------
+   Footer — the stage again, closing the page
+   -------------------------------------------------------------------------- */
+
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--navy-stage);
+  color: var(--on-navy-2);
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  height: 2px;
+  background: var(--hairline);
+}
+
+.site-footer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--lattice);
+  background-size: 96px 96px;
+  opacity: 0.08;
+  -webkit-mask-image: radial-gradient(50% 110% at 4% 60%, #000, transparent 75%);
+  mask-image: radial-gradient(50% 110% at 4% 60%, #000, transparent 75%);
+  pointer-events: none;
+}
+
+.footer__grid {
+  display: grid;
+  gap: var(--sp-8);
+  padding-block: clamp(var(--sp-10), 5vw, var(--sp-16)) var(--sp-8);
+}
+
+@media (min-width: 760px) {
+  .footer__grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(var(--sp-8), 5vw, var(--sp-16));
+  }
+}
+
+.footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  border-radius: var(--r-md);
+  text-decoration: none;
+}
+
+.footer__brand img {
+  width: 60px;
+  height: 60px;
+  flex: none;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px #162036, 0 0 0 3.5px var(--gold-400), 0 14px 26px -14px rgba(0, 0, 0, 0.8);
+}
+
+.footer__name {
+  display: block;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--on-navy);
+}
+
+.footer__sub {
+  display: block;
+  font-size: var(--fs-sm);
+  color: var(--gold-200);
+}
+
+.footer__blurb {
+  max-width: 46ch;
+  margin-block-start: var(--sp-4);
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
+  color: var(--on-navy-2);
+}
+
+.footer__title {
+  margin-block-end: var(--sp-4);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--on-navy);
+}
+
+/* A short gold rule under each column title. */
+.footer__title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 2px;
+  margin-block-start: var(--sp-2);
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold-400), transparent);
+}
+
+[dir="rtl"] .footer__title::after {
+  background: linear-gradient(270deg, var(--gold-400), transparent);
+}
+
+.footer__list {
+  display: grid;
+  gap: 2px;
+}
+
+.footer__list a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 38px;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-md);
+  color: var(--on-navy-2);
+  text-decoration: none;
+  transition: color var(--dur) var(--ease);
+}
+
+.footer__list a:hover {
+  color: var(--gold-200);
+}
+
+.site-footer :where(a):focus-visible {
+  outline-color: var(--gold-300);
+}
+
+.footer__list .icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--gold-300);
+}
+
+.footer__list a[data-kind="whatsapp"] .icon {
+  color: #25d366;
+}
+
+.footer__base {
+  padding-block-end: var(--sp-6);
+}
+
+.footer__base::before {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-block-end: var(--sp-5);
+  background: var(--on-navy-line);
+}
+
+.footer__legal {
+  font-size: var(--fs-xs);
+  line-height: var(--lh-normal);
+  color: var(--on-navy-3);
+}
+
+.footer__legal + .footer__legal {
+  margin-block-start: var(--sp-1);
+}
+
+/* --------------------------------------------------------------------------
+   The full index of forms (forms.html) — a plain, crawlable list
+   -------------------------------------------------------------------------- */
+
+.index-group + .index-group {
+  margin-block-start: var(--sp-10);
+}
+
+.index-group h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-block-end: var(--sp-4);
+  font-size: var(--fs-2xl);
+}
+
+.index-group h2::before {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 1em;
+  border-radius: 2px;
+  background: linear-gradient(var(--gold), var(--accent));
+}
+
+.index-note a,
+.page-head__lead a {
+  font-weight: 600;
+  text-decoration-color: var(--gold-400);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.index-note a {
+  color: var(--accent-tint-ink);
+}
+
+.index-list {
+  columns: 1;
+  column-gap: var(--sp-8);
+}
+
+@media (min-width: 640px) {
+  .index-list {
+    columns: 2;
+  }
+}
+
+@media (min-width: 1000px) {
+  .index-list {
+    columns: 3;
+  }
+}
+
+.index-list li {
+  break-inside: avoid;
+}
+
+.index-list a {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-2);
+  border-block-end: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.index-list a:hover {
+  background: var(--surface);
+}
+
+.index-list b {
+  min-width: 2.4em;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-ink);
+}
+
+.index-list__title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.index-list__key {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: var(--r-full);
+  background: var(--accent-soft);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--accent-tint-ink);
+  white-space: nowrap;
+}
+
+.index-note {
+  max-width: 68ch;
+  margin-block-end: var(--sp-6);
+  color: var(--ink-2);
+}
+
+.index-more {
+  display: flex;
+  justify-content: center;
+  margin-block-start: var(--sp-6);
+}
+
+.index-more a {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  text-underline-offset: 4px;
+}
+
+.index-more a:hover {
+  color: var(--ink);
 }

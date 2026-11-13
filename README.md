@@ -25,7 +25,10 @@ There is nothing to install — every script is plain Node (>= 18) with zero dep
 index.html              the portal: hero + search, quick access, filters, exam grid
 teacher.html            الأستاذ — the teacher's profile page (Person / ProfilePage / FAQ schema)
 about.html              عن المنصة — how to use the site, FAQ (FAQPage schema)
+forms.html              GENERATED — every form title as static HTML (ItemList schema), for
+                        crawlers and AI assistants that never run JavaScript
 llms.txt                GENERATED — plain-text brief for AI assistants (llmstxt.org)
+llms-full.txt           GENERATED — llms.txt + every page's FAQ + the full list of titles
 sitemap.xml             GENERATED — pages + <lastmod> + his photos, for image search
 robots.txt              allows search engines and AI crawlers by name
 404.html                fully self-contained (no external CSS/JS/images at all)
@@ -50,6 +53,7 @@ data/
 
 tools/
   build-data.mjs        source export  ->  assets/data/exams.json
+  build-pages.mjs       exams.json  ->  forms.html, llms-full.txt, Hijri year in index.html
   test-search.mjs       search + dataset tests (npm test)
   test-store.mjs        progress store tests (npm test)
   test-seo.mjs          structured data, FAQ parity, sitemap, robots, llms.txt (npm test)
@@ -133,11 +137,25 @@ the figure in the hero, `llms.txt` and the structured data, and reports in
   dropped rather than failing the build, and are printed during the build so a typo in
   the shortlist is visible immediately.
 
+Three things follow from the same build, so none of them is edited by hand:
+
+- **The figure in running prose.** The count also appears where a `data-*` marker cannot
+  reach — the meta description, the JSON-LD and the FAQ copy on `about.html`. The build
+  rewrites every «N قسمًا» on `index.html` and `about.html` (the noun is re-agreed with
+  the number), and `npm test` fails if any page still states a different figure.
+- **«آخر تحديث».** `meta.updated` is the later of the export's `generated` date and the
+  shortlist's `updated` date; the hero, `dateModified` and the sitemap's `<lastmod>` use
+  it, so revising the list alone moves the date.
+- **Numbers ahead of the export.** The teacher's list may name sections whose forms are
+  not published yet (302–310 in the 2026-10-23 list). Leave them in `sections`: they are
+  reported under `priority.unknown`, the site counts only what a student can open, and
+  they light up on their own the day the new export lands in `data/source/`.
+
 What the site does with the flag:
 
 | Where | What appears |
 | --- | --- |
-| Hero | a fourth figure, «140 الأكثر تكرارًا» |
+| Hero | a fourth figure, «143 الأكثر تكرارًا» |
 | Quick access | a full-width tile that switches the filter on |
 | Toolbar | a toggle above the range chips, combinable with search, status and range |
 | Card | an accent pill in the meta row and a persistent accent edge |
@@ -232,6 +250,15 @@ Tokens live in `assets/css/tokens.css`. The palette was sampled from the brand m
 | Burgundy (the one action colour) | `#7a2229` | `#a6303c` |
 | Gold (accent: numbers, completion, focus) | `#a87538` | `#ddb478` |
 | Paper | `#f7f5f1` / `#ffffff` | `#0e1524` / `#151e2f` |
+
+**The stage and the paper.** The brand mark is burgundy and gold on deep navy, so the
+pages are built the same way: the hero, the page heads, the contact band and the footer
+stand on the navy stage (`--navy-stage`, the same in both themes, written on with the
+`--on-navy*` inks so it cannot flip with the theme toggle), and everything a student
+works with — search results, cards, filters — stays on paper. Gold is a rim, a hairline
+or a figure (`--metal`, `--hairline`), never a surface. The eight-point star lattice
+(`--lattice`) is the one ornament; it is masked to the side the portrait stands on so
+it never sits behind body copy.
 
 Rules the implementation follows:
 
@@ -350,6 +377,27 @@ portrait becomes a circle (the slogan baked beside his head is painted out first
 and the JPEG copy is a clean gold-ringed avatar for search results), and the
 full-length photo is cut out with `rembg` and framed in the navy arch. Run it only
 when a photo changes — the outputs are committed.
+
+**Readable without JavaScript.** The home page builds its cards in the browser, so the
+HTML a crawler receives names no form. Google renders JavaScript eventually; GPTBot,
+ClaudeBot and PerplexityBot do not. `tools/build-pages.mjs` therefore writes the same
+list as plain files on every build:
+
+| File | What it carries |
+| --- | --- |
+| `forms.html` | every title, grouped by range, each linking to its card (`./#exam-N`), the shortlist marked; `CollectionPage` + `ItemList` schema; linked from the footer of every page, from under the grid, and from a `<noscript>` note |
+| `llms-full.txt` | `llms.txt`, then the FAQ of every page (read from each page's own `FAQPage` markup, never retyped), then all titles |
+| `index.html` | the Hijri year of the last update in the `<title>` and the hero — Saudi students search by it («تجميعات اللفظي 1448») — computed with the Umm al-Qura calendar, never typed by hand |
+
+The home page also answers its seven most-asked questions in a visible FAQ with matching
+`FAQPage` markup, every page declares `lang="ar-SA"` and
+`max-image-preview:large, max-snippet:-1`, and `robots.txt` names the AI crawlers one by
+one. `npm test` fails if `forms.html` misses a form, marks the wrong shortlist, or if
+`llms-full.txt` drops a title or a question.
+
+Form titles are passage names from the exam, not claims by the site, so the
+unsupported-claims check reads `forms.html` and `llms-full.txt` with the titles taken
+out («السعرات الحرارية» is not a statement about «السعر»).
 
 **What only the owner can do (in priority order)**
 

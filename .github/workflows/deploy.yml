@@ -71,6 +71,11 @@ jobs:
       - name: Rebuild the exam dataset from the source export
         run: node tools/build-data.mjs
 
+      # forms.html and llms-full.txt: the list of forms as plain files, for
+      # crawlers and AI assistants that never run JavaScript.
+      - name: Build the static index pages
+        run: node tools/build-pages.mjs
+
       - name: Run search and data tests
         run: node tools/test-search.mjs
 

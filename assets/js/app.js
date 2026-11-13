@@ -1490,13 +1490,15 @@ function renderMeta(meta) {
   document.querySelectorAll('[data-unit="question"]').forEach((n) => {
     n.textContent = unitNoun(meta.totalQuestions ?? 0, 'question');
   });
+  // The later of the forms export and the shortlist revision (set by the build).
+  const updated = meta.updated ?? meta.generated;
   el.statUpdated.forEach((n) => {
-    if (!meta.generated) {
+    if (!updated) {
       n.closest('li')?.remove();
       return;
     }
-    n.textContent = formatDate(meta.generated);
-    n.setAttribute('datetime', meta.generated);
+    n.textContent = formatDate(updated);
+    n.setAttribute('datetime', updated);
   });
 
   el.rangeChips.replaceChildren();

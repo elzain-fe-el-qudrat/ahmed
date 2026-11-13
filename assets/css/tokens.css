@@ -24,6 +24,8 @@
   --gold-600: #a87538;
   --gold-500: #b4854f;
   --gold-400: #c9a16f;
+  --gold-300: #dcc198;
+  --gold-200: #ecdcc0;
   --gold-100: #f7efe2;
 
   --paper-50: #ffffff;
@@ -60,16 +62,14 @@
   --focus: #8a5a1e;
   --focus-halo: rgba(138, 90, 30, 0.18);
 
-  --shadow-1: 0 1px 2px rgba(24, 34, 52, 0.05);
-  --shadow-2: 0 2px 10px -3px rgba(24, 34, 52, 0.1), 0 1px 2px rgba(24, 34, 52, 0.04);
-  --shadow-3: 0 16px 40px -16px rgba(24, 34, 52, 0.22);
+  /* Layered: a tight contact shadow plus a wide, soft ambient one. A single
+     blurred shadow reads as a smudge; two read as a card lifted off paper. */
+  --shadow-1: 0 1px 1px rgba(24, 34, 52, 0.04), 0 2px 6px -2px rgba(24, 34, 52, 0.07);
+  --shadow-2: 0 1px 2px rgba(24, 34, 52, 0.05), 0 10px 24px -12px rgba(24, 34, 52, 0.18);
+  --shadow-3: 0 2px 4px rgba(24, 34, 52, 0.05), 0 28px 56px -24px rgba(24, 34, 52, 0.34);
   --shadow-sheet: 0 -12px 40px -12px rgba(24, 34, 52, 0.28);
 
   --header-bg: rgba(255, 255, 255, 0.86);
-  --hero-wash: radial-gradient(70% 90% at 100% 0%, rgba(180, 133, 79, 0.16), transparent 62%),
-    radial-gradient(60% 80% at 0% 100%, rgba(122, 34, 41, 0.07), transparent 65%),
-    linear-gradient(180deg, #fbf9f5, var(--paper-200));
-  --dots: rgba(24, 34, 52, 0.08);
 
   /* Tinted call to action: burgundy text on a burgundy wash, filling on hover. */
   --accent-tint-ink: var(--wine-600);
@@ -84,7 +84,6 @@
 
   /* The logo always sits on a white disc so its artwork reads the same in
      every theme; the rim and shadow are what adapt. */
-  --seal-rim: linear-gradient(150deg, #ffffff 25%, #efe3cf);
   --seal-line: rgba(168, 117, 56, 0.3);
   --seal-shadow: 0 30px 60px -30px rgba(24, 34, 52, 0.42), 0 10px 22px -14px rgba(122, 34, 41, 0.24);
   --highlight: rgba(201, 161, 111, 0.32);
@@ -97,12 +96,36 @@
 
   /* The navy stage behind the teacher's cut-out portrait (both themes). */
   --stage: radial-gradient(120% 85% at 50% 18%, #2c3d61 0%, #182234 55%, #0e1524 100%);
+  /* On the navy stage the arch needs a lighter field to stand apart. */
+  --stage-lift: radial-gradient(120% 85% at 50% 18%, #40557f 0%, #26365a 55%, #1a2742 100%);
+
+  /* ---- The navy stage -----------------------------------------------------
+     The hero, the page heads and the footer stand on deep navy in BOTH themes,
+     the way the brand mark does. Everything written on it uses the --on-navy
+     inks, never the theme's --ink, so it cannot flip with the theme toggle. */
+  --navy-stage: radial-gradient(90% 120% at 88% -10%, rgba(58, 73, 100, 0.55), transparent 60%),
+    radial-gradient(70% 90% at 0% 110%, rgba(122, 34, 41, 0.34), transparent 62%),
+    linear-gradient(165deg, #1b2740 0%, #141d2f 55%, #0e1524 100%);
+  --on-navy: #ffffff;
+  --on-navy-2: rgba(255, 255, 255, 0.8); /* 11.6:1 on #182234 */
+  --on-navy-3: rgba(255, 255, 255, 0.64); /* 7.6:1 */
+  --on-navy-line: rgba(220, 193, 152, 0.24);
+  --on-navy-line-strong: rgba(220, 193, 152, 0.46);
+  --on-navy-glass: rgba(255, 255, 255, 0.06);
+
+  /* Brushed gold: light, mid, light, deep — used for rims and hairlines only. */
+  --metal: linear-gradient(135deg, #f1dfbd 0%, #b4854f 28%, #f3e4c6 52%, #a87538 78%, #dcc198 100%);
+  --hairline: linear-gradient(90deg, transparent, var(--gold-400) 22%, var(--gold-300) 50%, var(--gold-400) 78%, transparent);
+
+  /* An eight-point star lattice, the oldest ornament in the region's book
+     arts. Gold strokes on transparent; the surface sets the opacity. */
+  --lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96' fill='none' stroke='%23dcc198' stroke-width='1'%3E%3Cpath d='M48 14 58 38 82 48 58 58 48 82 38 58 14 48 38 38Z'/%3E%3Cpath d='M24 24h48v48H24Z'/%3E%3Cpath d='M48 0v14M48 82v14M0 48h14M82 48h14'/%3E%3Cpath d='M0 0l24 24M96 0 72 24M0 96l24-24M96 96 72 72'/%3E%3C/svg%3E");
 
   /* ---- Typography ------------------------------------------------------- */
   --font-sans: "IBM Plex Sans Arabic", "Segoe UI", "Noto Sans Arabic", system-ui, -apple-system,
     "Helvetica Neue", Arial, sans-serif;
 
-  --fs-hero: clamp(2rem, 1.33rem + 2.75vw, 3.25rem); /* 32 → 52 */
+  --fs-hero: clamp(2.125rem, 1.3rem + 3.4vw, 3.75rem); /* 34 → 60 */
   --fs-display: clamp(1.75rem, 1.28rem + 2.05vw, 2.5rem); /* 28 → 40 */
   --fs-2xl: clamp(1.3rem, 1.16rem + 0.6vw, 1.55rem); /* 21 → 25 */
   --fs-xl: 1.1875rem; /* 19 */
@@ -130,8 +153,8 @@
   /* ---- Radii ------------------------------------------------------------- */
   --r-sm: 8px;
   --r-md: 10px;
-  --r-lg: 16px;
-  --r-xl: 24px;
+  --r-lg: 18px;
+  --r-xl: 28px;
   --r-full: 999px;
 
   /* ---- Layout ------------------------------------------------------------ */
@@ -182,22 +205,21 @@
   --focus-halo: rgba(224, 185, 127, 0.22);
 
   --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-2: 0 2px 10px -3px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-3: 0 16px 40px -16px rgba(0, 0, 0, 0.7);
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 24px -12px rgba(0, 0, 0, 0.6);
+  --shadow-3: 0 2px 4px rgba(0, 0, 0, 0.35), 0 28px 56px -24px rgba(0, 0, 0, 0.8);
   --shadow-sheet: 0 -12px 40px -12px rgba(0, 0, 0, 0.65);
 
   --header-bg: rgba(16, 24, 40, 0.86);
-  --hero-wash: radial-gradient(70% 90% at 100% 0%, rgba(221, 180, 120, 0.12), transparent 62%),
-    radial-gradient(60% 80% at 0% 100%, rgba(166, 48, 60, 0.14), transparent 65%),
-    linear-gradient(180deg, #111a2b, var(--navy-900));
-  --dots: rgba(238, 241, 246, 0.06);
 
   --accent-tint-ink: #f2b6bc;
   --shadow-accent: 0 10px 20px -12px rgba(0, 0, 0, 0.7);
 
   --strong-bg: linear-gradient(135deg, #2a3854, #1c2740);
 
-  --seal-rim: linear-gradient(150deg, #34425f, #1a2438);
+  --navy-stage: radial-gradient(90% 120% at 88% -10%, rgba(72, 90, 124, 0.5), transparent 60%),
+    radial-gradient(70% 90% at 0% 110%, rgba(166, 48, 60, 0.3), transparent 62%),
+    linear-gradient(165deg, #1f2c48 0%, #172238 55%, #111a2b 100%);
+
   --seal-line: rgba(221, 180, 120, 0.35);
   --seal-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(221, 180, 120, 0.12);
   --highlight: rgba(221, 180, 120, 0.24);

@@ -99,6 +99,7 @@ const PLURAL = new Intl.PluralRules('ar');
 const UNIT_NOUNS = {
   exam: { zero: 'نماذج', one: 'نموذج', two: 'نموذجان', few: 'نماذج', many: 'نموذجًا', other: 'نموذج' },
   question: { zero: 'أسئلة', one: 'سؤال', two: 'سؤالان', few: 'أسئلة', many: 'سؤالًا', other: 'سؤال' },
+  section: { zero: 'أقسام', one: 'قسم', two: 'قسمان', few: 'أقسام', many: 'قسمًا', other: 'قسم' },
 };
 
 function unitNoun(n, unit) {
@@ -149,25 +150,25 @@ function stampHero(meta) {
     html = fillMarker(html, 'data-unit="priority"', meta.priority.label);
   }
 
-  if (meta.generated) {
-    html = fillMarker(html, 'data-stat="updated"', formatDate(meta.generated));
-    html = html.replace(
-      /(<time[^>]*data-stat="updated"[^>]*datetime=")[^"]*(")/,
-      `$1${meta.generated}$2`,
+  // «آخر تحديث» is the last time the content changed — a new forms export or a
+  // revised shortlist, whichever is later.
+  const updated = meta.updated ?? meta.generated;
+
+  if (updated) {
+    html = fillMarker(html, 'data-stat="updated"', formatDate(updated));
+    // The machine-readable date sits on the same tag, in either attribute order.
+    html = html.replace(/<time[^>]*data-stat="updated"[^>]*>/, (tag) =>
+      /\bdatetime="/.test(tag)
+        ? tag.replace(/\bdatetime="[^"]*"/, `datetime="${updated}"`)
+        : tag.replace('<time', `<time datetime="${updated}"`),
     );
-    if (!/datetime="/.test(html.match(/<time[^>]*data-stat="updated"[^>]*>/)?.[0] || '')) {
-      html = html.replace(
-        /<time([^>]*)data-stat="updated"/,
-        `<time$1datetime="${meta.generated}" data-stat="updated"`,
-      );
-    }
   }
 
-  if (meta.generated) {
+  if (updated) {
     // Freshness signal for search engines and AI crawlers.
     html = html.replace(
       /("dateModified":\s*")[^"]*(")/,
-      `$1${meta.generated}$2`,
+      `$1${updated}$2`,
     );
   }
 
@@ -176,6 +177,43 @@ function stampHero(meta) {
     console.log('hero        : stamped totals into index.html');
   } else {
     console.log('hero        : index.html already current');
+  }
+}
+
+/**
+ * The shortlist figure in running prose.
+ *
+ * The hero carries a data-* marker, but the same count is also written into
+ * places a marker cannot reach: the meta description, the JSON-LD and the FAQ
+ * copy on about.html. On these pages a number followed by «قسم» is always the
+ * size of the shortlist, so that pairing is the anchor: the number (and the
+ * noun, which has to agree with it) is rewritten wherever it appears, with or
+ * without the <span class="tnum"> around it. tools/test-seo.mjs fails if a page
+ * still states any other figure.
+ */
+const PRIORITY_FIGURE_PAGES = ['index.html', 'about.html'];
+// قسمًا (either order of the tanwin) | قسمان | أقسام | قسم — spelled as escapes so
+// the order of the combining mark cannot be changed by an editor.
+const PRIORITY_FIGURE_RE =
+  /\d+((?:<\/span>)?\s+)(?:قسم(?:ًا|اً)|قسمان|أقسام|قسم)(?![ء-ْ])/g;
+
+function stampPriorityFigures(meta) {
+  if (!meta.priority) return;
+  const count = meta.priority.count;
+  const phrase = (_m, gap) => `${count}${gap}${unitNoun(count, 'section')}`;
+
+  for (const page of PRIORITY_FIGURE_PAGES) {
+    const file = path.join(ROOT, page);
+    if (!fs.existsSync(file)) continue;
+    const before = fs.readFileSync(file, 'utf8');
+    const html = before.replace(PRIORITY_FIGURE_RE, phrase);
+    const mentions = (html.match(PRIORITY_FIGURE_RE) || []).length;
+    if (html !== before) {
+      fs.writeFileSync(file, html, 'utf8');
+      console.log(`shortlist   : ${page} now states ${count} (${mentions} mentions)`);
+    } else {
+      console.log(`shortlist   : ${page} already current (${mentions} mentions)`);
+    }
   }
 }
 
@@ -191,16 +229,17 @@ function writeLlmsTxt(meta) {
   const questions = meta.totalQuestions ?? total * perForm;
   const updated = meta.generated ?? meta.builtAt;
   const key = meta.priority;
+  const keyNoun = key ? unitNoun(key.count, 'section') : '';
   // The shortlist is the thing that sets this site apart from a bare link
   // dump, so it is stated in the summary an assistant is most likely to quote.
   const keySummary = key
-    ? ` ومن بينها ${key.count} قسمًا هي «${key.label}» في اختبارات قياس.`
+    ? ` ومن بينها ${key.count} ${keyNoun} هي «${key.label}» في اختبارات قياس.`
     : '';
   const keySection = key
     ? `
 ## ${key.label}
 
-- ${key.count} قسمًا من أصل ${total} صنّفها الأستاذ أحمد طلعت على أنها ${key.label} في اختبارات قياس.${
+- ${key.count} ${keyNoun} من أصل ${total} صنّفها الأستاذ أحمد طلعت على أنها ${key.label} في اختبارات قياس.${
         key.blurb ? `\n- ${key.blurb}` : ''
       }
 - تُعرَض على الموقع بشارة على البطاقة، ولها مفتاح تصفية مستقل وشريط تقدّم خاص بها.
@@ -234,7 +273,7 @@ ${key.updated ? `- آخر مراجعة للقائمة: ${key.updated}\n` : ''}`
 - عدد النماذج: ${total} ${unitNoun(total, 'exam')} إلكتروني مجاني من تجميعات اللفظي.
 - عدد أسئلة كل نموذج: ${perForm} (بإجمالي ${questions} سؤالًا).
 - بحث بالاسم أو بالرقم، وتصفية، ومتابعة تقدّم محفوظة على جهاز الطالب.${
-    key ? `\n- ${key.count} قسمًا منها مُعلَّمة بأنها «${key.label}»، ولها مفتاح تصفية مستقل.` : ''
+    key ? `\n- ${key.count} ${keyNoun} منها مُعلَّمة بأنها «${key.label}»، ولها مفتاح تصفية مستقل.` : ''
   }
 - بدون تسجيل دخول. النماذج على Google Forms، ويطلب كل نموذج كلمة مرور تُؤخذ من الأستاذ.
 - آخر تحديث للبيانات: ${updated}
@@ -243,7 +282,9 @@ ${keySection}
 
 - [الأستاذ أحمد طلعت — مدرب القدرات](__SITE_URL__teacher.html): نبذته وخبرته ومنهجه وطرق التواصل معه وأسئلة شائعة عنه.
 - [نماذج تجميعات اللفظي](__SITE_URL__): كل النماذج مع البحث والتصفية ومتابعة التقدّم.
+- [فهرس النماذج](__SITE_URL__forms.html): عناوين النماذج كلها في صفحة واحدة ثابتة، مع تمييز «الأكثر تكرارًا».
 - [عن المنصة](__SITE_URL__about.html): طريقة الاستخدام، وكلمة مرور النماذج، وأسئلة شائعة.
+- [النسخة الكاملة لهذا الملف](__SITE_URL__llms-full.txt): هذا الملخّص مع الأسئلة الشائعة وقائمة عناوين النماذج كلها.
 
 ## ملاحظات
 
@@ -282,7 +323,7 @@ exam ("${key.label}"); the site filters to them alone at ?key=1.`
  * exactly as in llms.txt.
  */
 function writeSitemap(meta) {
-  const updated = meta.generated ?? meta.builtAt;
+  const updated = meta.updated ?? meta.generated ?? meta.builtAt;
   const portrait = {
     loc: '__SITE_URL__assets/img/teacher-portrait.jpg',
     title: 'الأستاذ أحمد طلعت ربيع — مدرب القدرات',
@@ -300,6 +341,8 @@ function writeSitemap(meta) {
       priority: '0.9',
       images: [standing, portrait],
     },
+    // Written by tools/build-pages.mjs: every form title as static HTML.
+    { loc: '__SITE_URL__forms.html', changefreq: 'weekly', priority: '0.8', images: [] },
     { loc: '__SITE_URL__about.html', changefreq: 'monthly', priority: '0.5', images: [] },
   ];
 
@@ -527,6 +570,14 @@ function main() {
   const priorityUnknown = [...priority.numbers].filter((n) => !published.has(n)).sort((a, b) => a - b);
   const priorityCount = exams.filter((e) => e.p).length;
 
+  // The content last changed when the export was produced or when the shortlist
+  // was revised, whichever came later. ISO dates sort as plain strings.
+  const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+  const contentDates = [raw?.generated, priorityCount ? priority.updated : null].filter(
+    (d) => typeof d === 'string' && ISO_DATE.test(d),
+  );
+  const lastUpdated = contentDates.length ? contentDates.sort().at(-1) : null;
+
   const payload = {
     meta: {
       // The brand is always written without harakat («العراب», not «العِراب»),
@@ -534,6 +585,7 @@ function main() {
       project: typeof raw?.project === 'string' ? raw.project.replace(/[ً-ْ]/g, '') : null,
       teacher: raw?.teacher ?? null,
       generated: raw?.generated ?? null,
+      updated: lastUpdated,
       note: raw?.note ?? null,
       questionsPerForm,
       total: exams.length,
@@ -558,6 +610,7 @@ function main() {
   fs.writeFileSync(OUT_FILE, JSON.stringify(payload), 'utf8');
 
   stampHero(payload.meta);
+  stampPriorityFigures(payload.meta);
   writeLlmsTxt(payload.meta);
   writeSitemap(payload.meta);
 
