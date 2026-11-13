@@ -171,7 +171,8 @@ def build_standing():
 
     rgba = np.dstack([fg, alpha * 255]).astype(np.uint8)
     out = Image.fromarray(rgba, "RGBA").crop(STANDING_BOX)
-    for w in (720, 400):
+    # 560 serves phones at up to ~2x: the arch is 260 CSS px wide on a phone.
+    for w in (720, 560, 400):
         h = round(w * out.height / out.width)
         out.resize((w, h), Image.LANCZOS).save(
             OUT / f"teacher-standing-{w}.webp", "WEBP", quality=86, method=6
