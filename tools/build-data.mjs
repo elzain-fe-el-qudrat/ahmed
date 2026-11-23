@@ -138,7 +138,10 @@ function stampHero(meta) {
   const before = html;
 
   html = fillMarker(html, 'data-stat="total"', arabicNumber(meta.total));
-  html = fillMarker(html, 'data-unit="exam"', `${unitNoun(meta.total, 'exam')} اختبار`);
+  // Followed by «اختبار» the noun is a construct (إضافة): «316 نموذجَ اختبارٍ» has no
+  // tanwin, and a dual drops its nun.
+  const examConstruct = unitNoun(meta.total, 'exam').replace(/ًا$/, '').replace(/ان$/, 'ا');
+  html = fillMarker(html, 'data-unit="exam"', `${examConstruct} اختبار`);
 
   if (meta.totalQuestions) {
     html = fillMarker(html, 'data-stat="questions"', arabicNumber(meta.totalQuestions));
@@ -227,6 +230,15 @@ function writeLlmsTxt(meta) {
   const total = meta.total;
   const perForm = meta.questionsPerForm ?? 13;
   const questions = meta.totalQuestions ?? total * perForm;
+  const qmin = meta.questionsMin ?? perForm;
+  const qmax = meta.questionsMax ?? perForm;
+  const varies = qmin !== qmax;
+  const perFormLine = varies
+    ? `- عدد أسئلة النموذج: ${perForm} في أغلب النماذج، ومن ${qmin} إلى ${qmax} في بعضها (بإجمالي ${questions} سؤالًا).`
+    : `- عدد أسئلة كل نموذج: ${perForm} (بإجمالي ${questions} سؤالًا).`;
+  const perFormEnglish = varies
+    ? `mostly ${perForm} questions each, ${qmin} to ${qmax} in a few, ${questions} in total`
+    : `${perForm} questions each, ${questions} in total`;
   const updated = meta.generated ?? meta.builtAt;
   const key = meta.priority;
   const keyNoun = key ? unitNoun(key.count, 'section') : '';
@@ -271,7 +283,7 @@ ${key.updated ? `- آخر مراجعة للقائمة: ${key.updated}\n` : ''}`
 ## موقعه: العراب في القدرات
 
 - عدد النماذج: ${total} ${unitNoun(total, 'exam')} إلكتروني مجاني من تجميعات اللفظي.
-- عدد أسئلة كل نموذج: ${perForm} (بإجمالي ${questions} سؤالًا).
+${perFormLine}
 - بحث بالاسم أو بالرقم، وتصفية، ومتابعة تقدّم محفوظة على جهاز الطالب.${
     key ? `\n- ${key.count} ${keyNoun} منها مُعلَّمة بأنها «${key.label}»، ولها مفتاح تصفية مستقل.` : ''
   }
@@ -302,7 +314,7 @@ the Al-Aziziyah Education Office in Riyadh, and prepares a study plan for each s
 expert in the Qiyas examinations; he is not affiliated with, employed by, or endorsed by Qiyas.
 Enquiries: WhatsApp or phone
 +966 50 136 8526. His site "العراب في القدرات" publishes ${total} free online practice forms for
-the verbal section of the test (${perForm} questions each, ${questions} in total), last updated
+the verbal section of the test (${perFormEnglish}), last updated
 ${updated}.${
     key
       ? ` Of those, ${key.count} are flagged as the passages that recur most often in the real
@@ -476,6 +488,9 @@ function main() {
   const issues = [];
   const seenUrl = new Map();
   const seenNumber = new Map();
+  // Most forms hold the export's usual count; one that differs (a revised or a
+  // new section) carries its own as «questions», and its card states it.
+  const perFormDefault = Number(raw?.questions_per_form) || null;
 
   for (const [index, row] of sourceForms.entries()) {
     const where = `#${index} (section ${row?.section ?? '?'})`;
@@ -531,6 +546,8 @@ function main() {
     else if (short) record.su = short;
     // One flag byte rather than a second array the client would have to join.
     if (priority.numbers.has(number)) record.p = 1;
+    const q = Number(row?.questions);
+    if (Number.isInteger(q) && q > 0 && q !== perFormDefault) record.q = q;
 
     exams.push(record);
   }
@@ -562,7 +579,8 @@ function main() {
     }
   }
 
-  const questionsPerForm = Number(raw?.questions_per_form) || null;
+  const questionsPerForm = perFormDefault;
+  const counts = questionsPerForm ? exams.map((e) => e.q ?? questionsPerForm) : [];
 
   // A number on the shortlist that no published form answers to is a typo in
   // the shortlist, not a reason to fail: it is dropped and reported.
@@ -589,7 +607,9 @@ function main() {
       note: raw?.note ?? null,
       questionsPerForm,
       total: exams.length,
-      totalQuestions: questionsPerForm ? exams.length * questionsPerForm : null,
+      totalQuestions: counts.length ? counts.reduce((sum, n) => sum + n, 0) : null,
+      questionsMin: counts.length ? Math.min(...counts) : null,
+      questionsMax: counts.length ? Math.max(...counts) : null,
       first: min,
       last: max,
       ranges,

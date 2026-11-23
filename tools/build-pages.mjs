@@ -227,6 +227,14 @@ ${rows.map(item).join('\n')}
     })
     .join('\n\n');
 
+  const perForm = meta.questionsPerForm ?? 13;
+  const qmin = meta.questionsMin ?? perForm;
+  const qmax = meta.questionsMax ?? perForm;
+  const perFormNote =
+    qmin === qmax
+      ? `لكل نموذج <span class="tnum">${perForm}</span> سؤالًا.`
+      : `لكل نموذج غالبًا <span class="tnum">${perForm}</span> سؤالًا، ومن <span class="tnum">${qmin}</span> إلى <span class="tnum">${qmax}</span> في بعضها.`;
+
   const keyNote = key
     ? `
             ومن بينها <span class="tnum">${key.count}</span> ${noun(key.count, 'section')} تحمل شارة
@@ -256,7 +264,7 @@ ${rows.map(item).join('\n')}
         <div class="index">
           <p class="index-note">
             اضغط على أي عنوان لفتح بطاقته في <a href="./#exams">قائمة النماذج</a>، ومنها تبدأ
-            الاختبار. لكل نموذج <span class="tnum">${meta.questionsPerForm ?? 13}</span> سؤالًا.${keyNote}
+            الاختبار. ${perFormNote}${keyNote}
             آخر تحديث: <time datetime="${updated}">${formatDate(updated)}</time>.
           </p>
 

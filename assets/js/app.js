@@ -549,7 +549,8 @@ function buildCard(exam) {
   $('.card__number b', node).textContent = arabicNumber(exam.n);
   paintTitle($('.card__title', node), exam);
 
-  const questions = state.data?.meta?.questionsPerForm;
+  // A form that differs from the usual count carries its own.
+  const questions = exam.q ?? state.data?.meta?.questionsPerForm;
   const questionsNode = $('[data-field="questions"]', node);
   if (questions) questionsNode.textContent = countPhrase(questions, 'question');
   else $('[data-meta="questions"]', node)?.remove();
@@ -1485,7 +1486,8 @@ function renderMeta(meta) {
 
   // Unit labels must agree with the number they sit beside.
   document.querySelectorAll('[data-unit="exam"]').forEach((n) => {
-    n.textContent = `${unitNoun(meta.total, 'exam')} اختبار`;
+    // A construct (إضافة) before «اختبار»: no tanwin, and a dual drops its nun.
+    n.textContent = `${unitNoun(meta.total, 'exam').replace(/ًا$/, '').replace(/ان$/, 'ا')} اختبار`;
   });
   document.querySelectorAll('[data-unit="question"]').forEach((n) => {
     n.textContent = unitNoun(meta.totalQuestions ?? 0, 'question');

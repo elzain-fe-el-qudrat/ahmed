@@ -1,26 +1,16 @@
 {
   "sourceFile": "data/source/روابط الفورمات 1-301.json",
-  "sourceRecords": 301,
-  "published": 301,
+  "sourceRecords": 316,
+  "published": 316,
   "excluded": 0,
   "issues": [],
   "priority": {
     "label": "الأكثر تكرارًا",
-    "listed": 152,
-    "flagged": 143,
-    "unknown": [
-      302,
-      303,
-      304,
-      305,
-      306,
-      307,
-      308,
-      309,
-      310
-    ]
+    "listed": 158,
+    "flagged": 158,
+    "unknown": []
   },
-  "outputBytes": 62275,
+  "outputBytes": 65476,
   "ranges": [
     {
       "from": 1,
@@ -49,8 +39,13 @@
     },
     {
       "from": 251,
-      "to": 301,
-      "count": 51
+      "to": 300,
+      "count": 50
+    },
+    {
+      "from": 301,
+      "to": 316,
+      "count": 16
     }
   ]
 }

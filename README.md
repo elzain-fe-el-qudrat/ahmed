@@ -96,11 +96,22 @@ The source schema currently in use:
 ```json
 {
   "project": "…", "teacher": "…", "questions_per_form": 13,
-  "count": 301, "generated": "YYYY-MM-DD",
+  "count": 316, "generated": "YYYY-MM-DD",
   "forms": [{ "section": 1, "title": "…", "short": "https://forms.gle/…",
               "url": "https://docs.google.com/forms/d/e/…/viewform" }]
 }
 ```
+
+A form whose question count differs from `questions_per_form` carries its own
+`"questions": 9`; its card states that count, `meta.totalQuestions` is the real sum and
+`meta.questionsMin` / `meta.questionsMax` the range, and every sentence about «13 سؤالًا»
+says «غالبًا» (most forms) once the counts vary.
+
+**2026-11-23 — the developed crash course («الأقسام الأكثر تكرارا مع العراب»).** 61 sections
+were revised there; each got a new form that replaced the old one at the same number (the old
+forms are in the Drive subfolder «قديم», untouched), and sections **302–316** were added. The
+file keeps its name «روابط الفورمات 1-301.json» — `build-data.mjs` reads the largest export in
+`data/source/` whatever it is called.
 
 `build-data.mjs` tolerates a bare array of forms too, and keeps any URL that is valid
 https even if it is not a Google Forms link.
@@ -147,9 +158,10 @@ Three things follow from the same build, so none of them is edited by hand:
   shortlist's `updated` date; the hero, `dateModified` and the sitemap's `<lastmod>` use
   it, so revising the list alone moves the date.
 - **Numbers ahead of the export.** The teacher's list may name sections whose forms are
-  not published yet (302–310 in the 2026-10-23 list). Leave them in `sections`: they are
-  reported under `priority.unknown`, the site counts only what a student can open, and
-  they light up on their own the day the new export lands in `data/source/`.
+  not published yet (302–310 in the 2026-10-23 list, all published on 2026-11-23 with
+  311–316 added to the list). Leave such numbers in `sections`: they are reported under
+  `priority.unknown`, the site counts only what a student can open, and they light up on
+  their own the day the new export lands in `data/source/`.
 
 What the site does with the flag:
 
@@ -169,7 +181,7 @@ one of those affordances hides itself rather than showing an empty promise.
 ### Checking that the forms are still live
 
 ```bash
-npm run check:links              # probes all 301 URLs (slow, hits Google)
+npm run check:links              # probes all 316 URLs (slow, hits Google)
 npm run check:links -- --limit 25
 ```
 
@@ -357,7 +369,8 @@ comes second. Ask the owner whether those accounts are his.
 **Two Arabic points worth keeping straight**
 
 301 is a compound of المائة, so its تمييز is singular: «301 نموذج», never «301 نموذجًا»
-(that is the 11–99 form). 13 and 3913 are the other case — «13 سؤالًا», «3913 سؤالًا» —
+(that is the 11–99 form). 316, 13 and 4031 are the other case — «316 نموذجًا», «13 سؤالًا»,
+«4031 سؤالًا» — but before «اختبار» the noun is a construct: «316 نموذجَ اختبارٍ» —
 and `unitNoun()` in `tools/build-data.mjs` gets both right from
 `Intl.PluralRules('ar')`, so generated text should use it rather than a hard-coded word.
 And «دورات» is a broken plural: «دورات حضورية», not «دورات حضوري».
