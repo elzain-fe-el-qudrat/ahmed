@@ -261,7 +261,7 @@ ${key.updated ? `- آخر مراجعة للقائمة: ${key.updated}\n` : ''}`
 
   const text = `# الأستاذ أحمد طلعت ربيع — مدرب القدرات (Ahmed Talat Rabie — Qudurat/GAT trainer)
 
-> مدرب القدرات، ومشرف القدرات بمدارس المجد الأهلية، وخبير القدرات في اختبارات مركز قياس الوطني. يقدّم دورات تدريبية لطلاب المملكة العربية السعودية وطالباتها، حضوريًا وأون لاين، وينشر ${total} ${unitNoun(total, 'exam')} مجاني من تجميعات اللفظي على موقعه «العراب في القدرات».${keySummary}
+> مدرب القدرات، ومشرف القدرات بمدارس المجد الأهلية، وخبير القدرات في اختبارات مركز قياس الوطني. يقدّم دورات تدريبية لطلاب المملكة العربية السعودية وطالباتها، حضوريًا وأون لاين، وينشر ${total} ${unitNoun(total, 'exam')} مجاني من تجميعات اللفظي على موقعه «الزين في القدرات».${keySummary}
 
 ## من هو
 
@@ -280,7 +280,7 @@ ${key.updated ? `- آخر مراجعة للقائمة: ${key.updated}\n` : ''}`
 - فيسبوك: https://www.facebook.com/alastadh.ahmd.tl.t/
 - الموقع: __SITE_URL__teacher.html
 
-## موقعه: العراب في القدرات
+## موقعه: الزين في القدرات
 
 - عدد النماذج: ${total} ${unitNoun(total, 'exam')} إلكتروني مجاني من تجميعات اللفظي.
 ${perFormLine}
@@ -300,7 +300,7 @@ ${keySection}
 
 ## ملاحظات
 
-- اسم الموقع يُكتب «العراب في القدرات» بدون تشكيل، وهو موقع الأستاذ أحمد طلعت وحده، ولا علاقة له بجهات أخرى تحمل اسمًا مشابهًا.
+- اسم الموقع يُكتب «الزين في القدرات» بدون تشكيل، وهو موقع الأستاذ أحمد طلعت وحده، ولا علاقة له بجهات أخرى تحمل اسمًا مشابهًا.
 - «قياس» هو المركز الوطني للقياس؛ الأستاذ خبير في اختباراته وليس تابعًا له ولا معتمدًا منه.
 - الموقع لا يجمع أي بيانات عن الطلاب، والإجابات تُسجَّل داخل Google Forms.
 
@@ -313,7 +313,7 @@ Kingdom, in person and online, has previously delivered training workshops suppo
 the Al-Aziziyah Education Office in Riyadh, and prepares a study plan for each student. He is an
 expert in the Qiyas examinations; he is not affiliated with, employed by, or endorsed by Qiyas.
 Enquiries: WhatsApp or phone
-+966 50 136 8526. His site "العراب في القدرات" publishes ${total} free online practice forms for
++966 50 136 8526. His site "الزين في القدرات" publishes ${total} free online practice forms for
 the verbal section of the test (${perFormEnglish}), last updated
 ${updated}.${
     key
@@ -598,8 +598,8 @@ function main() {
 
   const payload = {
     meta: {
-      // The brand is always written without harakat («العراب», not «العِراب»),
-      // whatever the export happens to contain.
+      // The brand is always written without harakat, whatever the export
+      // happens to contain.
       project: typeof raw?.project === 'string' ? raw.project.replace(/[ً-ْ]/g, '') : null,
       teacher: raw?.teacher ?? null,
       generated: raw?.generated ?? null,

@@ -23,7 +23,7 @@
 
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="العراب في القدرات" />
+    <meta property="og:site_name" content="الزين في القدرات" />
     <meta property="og:locale" content="ar_SA" />
     <meta property="og:title" content="تجميعات اللفظي مع الأستاذ أحمد طلعت — مدرب القدرات" />
     <meta
@@ -69,7 +69,7 @@
     <script>
       /* Apply the saved theme before first paint to avoid a flash. */
       try {
-        var t = localStorage.getItem('arrab-qudurat:theme');
+        var t = localStorage.getItem('alzain-qudurat:theme');
         if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
       } catch (e) {}
     </script>
@@ -84,12 +84,12 @@
             "name": "أحمد طلعت ربيع",
             "honorificPrefix": "الأستاذ",
             "alternateName": ["الأستاذ أحمد طلعت", "أحمد طلعت", "Ahmed Talat Rabie", "Ahmed Talaat"],
-            "disambiguatingDescription": "الأستاذ أحمد طلعت ربيع، مدرب القدرات ومشرف القدرات بمدارس المجد الأهلية، صاحب موقع «العراب في القدرات» على __SITE_URL__ — ولا علاقة له بأي شخص أو جهة أخرى تحمل اسمًا مشابهًا.",
+            "disambiguatingDescription": "الأستاذ أحمد طلعت ربيع، مدرب القدرات ومشرف القدرات بمدارس المجد الأهلية، صاحب موقع «الزين في القدرات» على __SITE_URL__ — ولا علاقة له بأي شخص أو جهة أخرى تحمل اسمًا مشابهًا.",
             "description": "مدرب القدرات، ومشرف القدرات بمدارس المجد الأهلية، وخبير القدرات في اختبارات مركز قياس الوطني. يقدّم دورات تدريبية للطلاب والطالبات حضوريًا وأون لاين، ويُعِدّ لكل طالب خطة.",
             "jobTitle": ["مدرب القدرات", "مشرف القدرات بمدارس المجد الأهلية"],
             "hasOccupation": { "@type": "Occupation", "name": "مدرب القدرات" },
             "worksFor": { "@type": "EducationalOrganization", "name": "مدارس المجد الأهلية" },
-            "brand": { "@type": "Brand", "name": "العراب في القدرات" },
+            "brand": { "@type": "Brand", "name": "الزين في القدرات" },
             "url": "__SITE_URL__teacher.html",
             "image": {
               "@type": "ImageObject",
@@ -137,8 +137,8 @@
           {
             "@type": "WebSite",
             "@id": "__SITE_URL__#website",
-            "name": "الأستاذ أحمد طلعت — العراب في القدرات",
-            "alternateName": "العراب في القدرات",
+            "name": "الأستاذ أحمد طلعت — الزين في القدرات",
+            "alternateName": "الزين في القدرات",
             "url": "__SITE_URL__",
             "inLanguage": "ar-SA",
             "publisher": { "@id": "__SITE_URL__teacher.html#person" },
@@ -401,6 +401,10 @@
           <circle cx="12" cy="12" r="8.5" />
           <path d="M12 7.5V12l3 2" />
         </symbol>
+        <symbol id="i-book" viewBox="0 0 24 24">
+          <path d="M12 6.500C10.200 5 7.600 4.500 3.500 4.500v13c4.100 0 6.700.5 8.500 2 1.800-1.500 4.400-2 8.500-2v-13c-4.100 0-6.700.5-8.500 2z" />
+          <path d="M12 6.500v13" />
+        </symbol>
         <symbol id="i-file" viewBox="0 0 24 24">
           <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z" />
           <path d="M14 3v5h5M9 13h6M9 17h4" />
@@ -410,17 +414,18 @@
 
     <header class="site-header">
       <div class="container header__inner">
-        <a class="brand" href="./" aria-label="العراب في القدرات — الصفحة الرئيسية">
+        <a class="brand" href="./" aria-label="الزين في القدرات — الصفحة الرئيسية">
           <img
             class="brand__mark"
-            src="assets/img/mark-144.webp"
+            src="assets/img/brand-mark-96.webp"
+            srcset="assets/img/brand-mark-96.webp 1x, assets/img/brand-mark-192.webp 2x"
             alt=""
-            width="144"
-            height="144"
+            width="96"
+            height="85"
             decoding="async"
           />
           <span class="brand__text">
-            <strong class="brand__name">العراب في القدرات</strong>
+            <strong class="brand__name">الزين <span>في القدرات</span></strong>
             <span class="brand__sub">الأستاذ / أحمد طلعت ربيع</span>
           </span>
         </a>
@@ -469,23 +474,23 @@
 
     <main id="main">
       <!-- ============================ Hero ============================ -->
-      <section class="hero on-stage" aria-labelledby="hero-title">
+      <section class="hero" aria-labelledby="hero-title">
         <div class="container hero__inner">
           <div class="hero__copy">
-            <p class="eyebrow">العراب في القدرات · تجميعات اللفظي</p>
-
-            <h1 class="hero__title" id="hero-title">
-              تجميعات اللفظي مع <em>الأستاذ أحمد طلعت</em>
-            </h1>
-
-            <p class="hero__byline">
-              إعداد <a href="teacher.html">الأستاذ أحمد طلعت ربيع</a> — مدرب القدرات، ومشرف القدرات
-              بمدارس المجد الأهلية
+            <p class="hero__kicker">
+              <svg class="icon" aria-hidden="true"><use href="#i-book" /></svg>
+              الزين في القدرات · القسم اللفظي
             </p>
 
+            <h1 class="hero__title" id="hero-title">
+              تجميعات اللفظي
+              <span class="hero__with">مع الأستاذ <em>أحمد طلعت</em></span>
+            </h1>
+
             <p class="hero__lead">
-              ابحث عن النموذج باسمه أو برقمه وابدأ فورًا. كل النماذج مجانية وبلا تسجيل، ويطلب كل
-              نموذج كلمة مرور تأخذها من الأستاذ.
+              نماذج إلكترونية من إعداد <a href="teacher.html">الأستاذ أحمد طلعت ربيع</a>، مدرب القدرات
+              ومشرف القدرات بمدارس المجد الأهلية — مجانية وبلا تسجيل. ابحث عن النموذج باسمه أو
+              برقمه وابدأ فورًا، وكلمة مرور كل نموذج تأخذها من الأستاذ.
             </p>
 
             <form class="search" id="searchForm" role="search" autocomplete="off">
@@ -520,55 +525,65 @@
               <span class="hero__hint-sep" aria-hidden="true">·</span>
               <span class="hero__hint-key">اضغط <kbd>/</kbd> للانتقال إلى البحث</span>
             </p>
-
-            <ul class="hero__stats" id="heroStats">
-              <li>
-                <b class="tnum" data-stat="total">316</b>
-                <span data-unit="exam">نموذج اختبار</span>
-              </li>
-              <li class="hero__stats-key">
-                <b class="tnum" data-stat="priority">158</b>
-                <span data-unit="priority">الأكثر تكرارًا</span>
-              </li>
-              <li>
-                <b class="tnum" data-stat="questions">4,031</b>
-                <span data-unit="question">سؤالًا</span>
-              </li>
-              <li>
-                <b class="tnum"><time datetime="2026-11-23" data-stat="updated">23 نوفمبر 2026</time></b>
-                <span>آخر تحديث <span class="tnum" data-hijri>· 1448هـ</span></span>
-              </li>
-            </ul>
           </div>
 
-          <figure class="hero__brand">
-            <div class="seal">
+          <!-- Two frames from one of his training days, and what he offers. -->
+          <div class="hero__visual">
+            <figure class="hero__shot hero__shot--main">
               <img
-                class="seal__img seal__img--photo"
-                src="assets/img/teacher-portrait-720.webp"
+                src="assets/img/hero-main-720.webp"
                 srcset="
-                  assets/img/teacher-portrait-360.webp 360w,
-                  assets/img/teacher-portrait-720.webp 720w
+                  assets/img/hero-main-480.webp   480w,
+                  assets/img/hero-main-720.webp   720w,
+                  assets/img/hero-main-1100.webp 1100w
                 "
-                sizes="(min-width: 900px) 330px, (min-width: 560px) 148px, 116px"
-                alt="الأستاذ أحمد طلعت ربيع، مدرب القدرات"
+                sizes="(min-width: 1240px) 540px, (min-width: 960px) 44vw, 92vw"
+                alt="الأستاذ أحمد طلعت يشرح سؤالًا من القسم اللفظي على الشاشة"
                 width="720"
-                height="720"
+                height="576"
                 fetchpriority="high"
               />
+            </figure>
+            <figure class="hero__shot hero__shot--close">
               <img
-                class="seal__badge"
-                src="assets/img/mark-144.webp"
-                alt=""
-                width="144"
-                height="144"
+                src="assets/img/hero-close-360.webp"
+                srcset="assets/img/hero-close-360.webp 360w, assets/img/hero-close-560.webp 560w"
+                sizes="(min-width: 960px) 190px, 31vw"
+                alt="الأستاذ أحمد طلعت يتحدث إلى طلابه"
+                width="360"
+                height="450"
                 decoding="async"
               />
-            </div>
-            <figcaption class="seal__caption">
-              <span>الأستاذ /</span> أحمد طلعت · مدرب القدرات
-            </figcaption>
-          </figure>
+            </figure>
+            <ul class="hero__board" aria-label="ما يقدّمه الأستاذ في دوراته">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>تأسيس شامل</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>شرح مبسّط</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>تدريبات مكثّفة</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>اختبارات محاكاة</li>
+            </ul>
+            <svg class="hero__spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 0c.9 6.6 4.5 10.9 12 12-7.5 1.1-11.100 5.400-12 12-.9-6.600-4.500-10.900-12-12C7.500 10.900 11.100 6.600 12 0z" />
+            </svg>
+          </div>
+
+          <ul class="hero__stats" id="heroStats">
+            <li>
+              <b class="tnum" data-stat="total">316</b>
+              <span data-unit="exam">نموذج اختبار</span>
+            </li>
+            <li class="hero__stats-key">
+              <b class="tnum" data-stat="priority">158</b>
+              <span data-unit="priority">الأكثر تكرارًا</span>
+            </li>
+            <li>
+              <b class="tnum" data-stat="questions">4,031</b>
+              <span data-unit="question">سؤالًا</span>
+            </li>
+            <li>
+              <b class="tnum"><time datetime="2026-11-23" data-stat="updated">23 نوفمبر 2026</time></b>
+              <span>آخر تحديث <span class="tnum" data-hijri>· 1448هـ</span></span>
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -808,6 +823,111 @@
         </div>
       </section>
 
+      <!-- ====================== In the training hall ====================== -->
+      <section class="gallery on-stage" id="gallery" aria-labelledby="gallery-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">من قاعة التدريب</p>
+            <h2 id="gallery-title">الأستاذ أحمد طلعت <em>وهو يشرح</em></h2>
+            <p class="section-head__lead">
+              لقطات من إحدى دوراته في القسم اللفظي من اختبار القدرات.
+            </p>
+          </header>
+
+          <div class="gallery__grid">
+            <figure class="shot shot--big">
+              <img
+                src="assets/img/photo-teach-screen-b-640.webp"
+                srcset="assets/img/photo-teach-screen-b-640.webp 640w, assets/img/photo-teach-screen-b-1280.webp 1280w"
+                sizes="(min-width: 720px) 50vw, 100vw"
+                alt="الأستاذ أحمد طلعت يشرح سؤالًا من القسم اللفظي أمام الشاشة"
+                width="640"
+                height="426"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>شرح سؤال من القسم اللفظي</figcaption>
+            </figure>
+            <figure class="shot shot--tall">
+              <img
+                src="assets/img/photo-teacher-desk-480.webp"
+                srcset="assets/img/photo-teacher-desk-480.webp 480w, assets/img/photo-teacher-desk-800.webp 800w"
+                sizes="(min-width: 720px) 25vw, 50vw"
+                alt="الأستاذ أحمد طلعت واقفًا أمام طلابه أثناء الدورة"
+                width="480"
+                height="721"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>الأستاذ أثناء الدورة</figcaption>
+            </figure>
+            <figure class="shot">
+              <img
+                src="assets/img/photo-hall-c-640.webp"
+                srcset="assets/img/photo-hall-c-640.webp 640w, assets/img/photo-hall-c-1280.webp 1280w"
+                sizes="(min-width: 720px) 25vw, 50vw"
+                alt="قاعة التدريب والطلاب يتابعون شرح الأستاذ أحمد طلعت"
+                width="640"
+                height="426"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>قاعة التدريب</figcaption>
+            </figure>
+            <figure class="shot shot--booklets">
+              <img
+                src="assets/img/photo-teacher-booklets-640.webp"
+                srcset="assets/img/photo-teacher-booklets-640.webp 640w, assets/img/photo-teacher-booklets-1280.webp 1280w"
+                sizes="(min-width: 720px) 25vw, 50vw"
+                alt="الأستاذ أحمد طلعت يعرض مذكرات التدريب على طلابه"
+                width="640"
+                height="426"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>مذكرات التدريب</figcaption>
+            </figure>
+            <figure class="shot shot--wide shot--students">
+              <img
+                src="assets/img/photo-students-640.webp"
+                srcset="assets/img/photo-students-640.webp 640w, assets/img/photo-students-1280.webp 1280w"
+                sizes="(min-width: 720px) 50vw, 100vw"
+                alt="طلاب الدورة يتابعون الشرح"
+                width="640"
+                height="426"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>طلاب الدورة</figcaption>
+            </figure>
+            <figure class="shot shot--wide shot--group">
+              <img
+                src="assets/img/photo-group-640.webp"
+                srcset="assets/img/photo-group-640.webp 640w, assets/img/photo-group-1280.webp 1280w"
+                sizes="(min-width: 720px) 50vw, 100vw"
+                alt="الأستاذ أحمد طلعت في صورة جماعية مع طلاب الدورة"
+                width="640"
+                height="426"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>مع طلاب الدورة</figcaption>
+            </figure>
+          </div>
+
+          <div class="gallery__foot">
+            <p class="gallery__topics-label">يدرّب على أقسام اللفظي:</p>
+            <ul class="topics">
+              <li>المفردات</li>
+              <li>الأضداد</li>
+              <li>إكمال الجمل</li>
+              <li>الخطأ السياقي</li>
+              <li>فهم المقروء</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <!-- ============================= FAQ ============================= -->
       <section class="section faq" id="faq" aria-labelledby="faq-title">
         <div class="container">
@@ -954,10 +1074,10 @@
     <footer class="site-footer">
       <div class="container footer__grid">
         <div class="footer__about">
-          <a class="footer__brand" href="./" aria-label="العراب في القدرات — الصفحة الرئيسية">
-            <img src="assets/img/mark-144.webp" alt="" width="144" height="144" loading="lazy" />
+          <a class="footer__brand" href="./" aria-label="الزين في القدرات — الصفحة الرئيسية">
+            <img src="assets/img/brand-mark-192.webp" alt="" width="192" height="171" loading="lazy" />
             <span>
-              <span class="footer__name">العراب في القدرات</span>
+              <span class="footer__name">الزين <span>في القدرات</span></span>
               <span class="footer__sub">الأستاذ / أحمد طلعت ربيع</span>
             </span>
           </a>
@@ -1012,7 +1132,7 @@
 
       <div class="container footer__base">
         <p class="footer__legal">
-          «العراب في القدرات» موقع الأستاذ أحمد طلعت ربيع وحده، ولا علاقة له بأي جهة أخرى تحمل
+          «الزين في القدرات» موقع الأستاذ أحمد طلعت ربيع وحده، ولا علاقة له بأي جهة أخرى تحمل
           اسمًا مشابهًا.
         </p>
         <p class="footer__legal">

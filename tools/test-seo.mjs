@@ -64,7 +64,8 @@ for (const page of PAGES) {
   assert('Open Graph title/description/image', /og:title/.test(html) && /og:description/.test(html) && /og:image"/.test(html));
   assert('exactly one h1', (html.match(/<h1[\s>]/g) || []).length === 1);
   assert('names the teacher in text', visibleText(html).includes('أحمد طلعت ربيع'));
-  assert('brand written without harakat', !html.includes('العِراب'));
+  assert('carries the current brand', html.includes('الزين في القدرات'));
+  assert('the retired brand name is gone', !/العراب|العِراب|العرّاب/.test(html));
   assert('declares the Saudi locale', html.includes('<html lang="ar-SA" dir="rtl">'));
   assert(
     'lets search engines show large previews',
@@ -161,7 +162,7 @@ console.log('\ncross-page');
     /نضمن|مضمون|ضمان الدرجة|نتيجة مضمونة|guarantee/i,
     /معتمد\s*(من|لدى|في)\s*قياس|مدرب قياس|تابع لقياس|بالتعاون مع قياس/,
     /دروس خصوصية|مدرس خصوصي|درس خاص/,
-    /العِراب|العرّاب/,
+    /العراب|العِراب|العرّاب/, // the site's former name: retired, never to reappear
     /\d+\s*(سنة|سنوات|عام|عامًا|عاما)\s*(من\s*)?(ال)?خبرة/, /خبرة\s*\d+\s*(سنة|سنوات|عام)/,
     /\d{2,}\s*(طالب|طالبة|متدرب|متدربة)/,
     /ريال|\bSAR\b|السعر|الأسعار/,

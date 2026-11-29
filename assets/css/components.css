@@ -47,7 +47,7 @@
   background: var(--accent-active);
 }
 
-/* Tinted: the same burgundy action, at rest a wash rather than a solid block.
+/* Tinted: the same green action, at rest a wash rather than a solid block.
    Used where the action repeats many times on one screen (every exam card). */
 .btn--tint {
   background: var(--accent-soft);
@@ -161,20 +161,25 @@
   border-radius: var(--r-md);
 }
 
-/* The mark is a white disc (see --seal-*): a hairline gold ring and a soft
-   tinted shadow lift it off the translucent header in either theme. */
+/* The symbol from the logo, cut out of its white background. Its greens are
+   too dark for the dark header, so there it gets a white tile to stand on. */
 .brand__mark {
-  width: 48px;
+  width: 54px;
   height: 48px;
   flex: none;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 1px var(--seal-line), 0 6px 14px -8px rgba(24, 34, 52, 0.45);
+  object-fit: contain;
   transition: transform var(--dur-slow) var(--ease);
 }
 
+:root[data-theme="dark"] .brand__mark {
+  width: 50px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #fff;
+}
+
 .brand:hover .brand__mark {
-  transform: rotate(-6deg) scale(1.04);
+  transform: translateY(-2px) scale(1.04);
 }
 
 .brand__text {
@@ -184,12 +189,28 @@
   min-width: 0;
 }
 
+/* Set like the logo's own lettering: the name in pine, «في القدرات» in gold. */
 .brand__name {
-  font-size: var(--fs-lg);
+  font-size: var(--fs-xl);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.01em;
+  color: var(--pine-700);
+  white-space: nowrap;
+}
+
+.brand__name span {
+  font-size: 0.82em;
+  font-weight: 600;
+  color: var(--gold-700);
+}
+
+:root[data-theme="dark"] .brand__name {
   color: var(--ink);
+}
+
+:root[data-theme="dark"] .brand__name span {
+  color: var(--gold);
 }
 
 .brand__sub {
@@ -223,8 +244,8 @@
   }
 
   .brand__mark {
-    width: 42px;
-    height: 42px;
+    width: 48px;
+    height: 43px;
   }
 
   .nav {
@@ -265,73 +286,244 @@
 }
 
 /* --------------------------------------------------------------------------
-   Hero
-   Phones: the seal sits above a centred column. From 900px the hero splits —
-   copy and search on the reading side (right), the seal on the left.
+   Hero (home)
+   On paper, like his banner: warm ivory, a pine swoosh in the corner, gold for
+   the name. The copy and the search stand on the reading side (right); two
+   frames from one of his training days stand on the left, with the four things
+   he promises pinned over them like a clipboard. The figures run underneath.
+   Phones: copy and search, then the photos, then the figures.
    -------------------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* The bottom padding leaves room for the quick-access tiles, which overlap
+     the hero's lower edge. */
+  padding-block: clamp(var(--sp-6), 4vw, var(--sp-12)) calc(clamp(var(--sp-8), 5vw, var(--sp-12)) + var(--sp-8));
+  background: radial-gradient(70% 90% at 12% 30%, var(--gold-soft), transparent 70%), var(--bg-alt);
+  border-block-end: 1px solid var(--border);
+}
+
+/* The swoosh from the logo, in the corner the photos stand in. Physical
+   coordinates on purpose: the photos are on the left in this RTL layout. */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: clamp(170px, 36vw, 560px);
+  aspect-ratio: 520 / 300;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 300'%3E%3Cpath d='M0 0h520C430 20 380 95 270 110 150 127 70 150 0 300z' fill='%23013d28'/%3E%3Cpath d='M520 4C440 36 392 110 280 126 160 143 76 172 0 320' fill='none' stroke='%23dea20e' stroke-width='5'/%3E%3C/svg%3E")
+    no-repeat top left / contain;
+  pointer-events: none;
+}
 
 .hero__inner {
   display: grid;
-  justify-items: center;
-  gap: var(--sp-6);
-  /* The bottom padding leaves room for the quick-access tiles, which overlap
-     the hero's lower edge. */
-  padding-block: clamp(var(--sp-6), 4vw, var(--sp-10))
-    calc(clamp(var(--sp-8), 5vw, var(--sp-12)) + var(--sp-8));
-  text-align: center;
+  gap: var(--sp-8);
 }
 
 .hero__copy {
-  width: 100%;
-  max-width: 640px;
   min-width: 0;
+  text-align: center;
 }
 
-/* ---- Seal (the logo) ------------------------------------------------------- */
+/* ---- The photos -------------------------------------------------------------
+   One large frame; a smaller one hangs off its lower corner. The padding is the
+   room the hanging pieces need. */
 
-.hero__brand {
+.hero__visual {
   position: relative;
-  order: -1;
-  margin: 0;
-  padding-block-end: var(--sp-4);
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
+  padding: 0 0 13% 7%;
 }
 
-@keyframes orbit {
-  to {
-    transform: rotate(360deg);
+.hero__shot {
+  margin: 0;
+}
+
+.hero__shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__shot--main {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  border-radius: 22px;
+  box-shadow: var(--shadow-3);
+}
+
+.hero__shot--main img {
+  border-radius: inherit;
+}
+
+/* A gold line that follows the frame, slipped down and to the side. */
+.hero__shot--main::before {
+  content: "";
+  position: absolute;
+  inset: 14px -12px -14px 12px;
+  z-index: -1;
+  border: 2px solid var(--gold-400);
+  border-radius: inherit;
+}
+
+.hero__shot--close {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 31%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 5px solid var(--surface);
+  border-radius: 18px;
+  box-shadow: var(--shadow-3);
+  transform: rotate(-3deg);
+}
+
+/* The clipboard from his banner: four promises, each ticked in gold. */
+.hero__board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2) var(--sp-3);
+  margin: var(--sp-5) 0 0;
+  padding: var(--sp-4);
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-2);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hero__board li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  white-space: nowrap;
+}
+
+.hero__board .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--pine-700);
+  color: var(--gold-300);
+  stroke-width: 3;
+}
+
+/* The four-point star beside the logo's cap. */
+.hero__spark {
+  position: absolute;
+  top: -14px;
+  right: -6px;
+  width: 34px;
+  height: 34px;
+  fill: var(--gold-400);
+  filter: drop-shadow(0 4px 8px rgba(222, 162, 14, 0.4));
+}
+
+/* On a phone the board sits under the photos, clear of the hanging frame. */
+@media (max-width: 959px) {
+  .hero__visual {
+    padding-block-end: 0;
+  }
+
+  /* Measured from the top in the visual's own width (cqi), so it hangs off
+     the large frame's lower corner whatever is stacked underneath. */
+  .hero__visual {
+    container-type: inline-size;
+  }
+
+  .hero__shot--close {
+    bottom: auto;
+    top: 48cqi;
+  }
+
+  .hero__board {
+    margin-left: 34%; /* clear of the hanging frame, which is on the left */
   }
 }
 
-@media (min-width: 900px) {
+@media (max-width: 479px) {
+  .hero__board {
+    grid-template-columns: 1fr;
+    padding: var(--sp-3) var(--sp-4);
+  }
+}
+
+@media (min-width: 960px) {
   .hero__inner {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    grid-template-areas:
+      "copy  visual"
+      "stats visual";
     align-items: center;
-    justify-items: stretch;
-    gap: clamp(var(--sp-8), 5vw, var(--sp-16));
-    padding-block: clamp(var(--sp-10), 5vw, var(--sp-16))
-      calc(clamp(var(--sp-10), 5vw, var(--sp-16)) + var(--sp-8));
-    text-align: start;
+    column-gap: clamp(var(--sp-10), 6vw, var(--sp-16));
+    row-gap: var(--sp-6);
   }
 
   .hero__copy {
+    grid-area: copy;
+    align-self: end;
+    text-align: start;
+  }
+
+  .hero__visual {
+    grid-area: visual;
     max-width: none;
+    padding: 5% 0 12% 8%;
   }
 
-  
-
-  .hero__brand {
-    order: 0;
-    justify-self: center;
-    padding-block-end: var(--sp-6);
+  .hero__stats {
+    grid-area: stats;
+    align-self: start;
   }
 
-  
+  /* Pinned over the top corner of the large frame. */
+  .hero__board {
+    position: absolute;
+    top: 0;
+    left: 0;
+    grid-template-columns: 1fr;
+    gap: var(--sp-2);
+    margin: 0;
+    padding: var(--sp-5) var(--sp-4) var(--sp-4);
+    border-color: var(--gold-200);
+    border-radius: 14px;
+    box-shadow: var(--shadow-3);
+  }
 
-  
+  /* The clip that holds the board. */
+  .hero__board::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 46px;
+    height: 16px;
+    border-radius: 6px 6px 3px 3px;
+    background: var(--metal);
+    box-shadow: 0 2px 4px rgba(8, 44, 31, 0.25);
+    transform: translateX(-50%);
+  }
 
-  
-
-  
+  .hero__spark {
+    top: calc(5% - 16px);
+    right: -14px;
+    width: 40px;
+    height: 40px;
+  }
 }
 
 /* ---- Search --------------------------------------------------------------- */
@@ -352,11 +544,28 @@
   background: transparent;
   font-size: var(--fs-lg);
   outline: none;
+  /* The reset makes every input inherit its colour. On a dark stage that is
+     white, and a field without a colour of its own showed white letters and a
+     white caret on its white card: the list filtered as a student typed, but
+     the box looked empty. Keep the field's own colour wherever it stands. */
+  color: var(--ink);
+  caret-color: var(--focus);
+  /* type="search" brings the platform's own chrome: a rounded inset field on
+     iOS and a second ✕ next to ours in Chrome and Samsung Internet. */
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search__input::-webkit-search-cancel-button,
+.search__input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .search__input::placeholder {
   color: var(--ink-3);
   font-size: var(--fs-md);
+  opacity: 1;
 }
 
 /* The clear button sits inside the field; it is only shown when there is text. */
@@ -455,7 +664,7 @@ kbd {
 }
 
 /* "Resume" is the one tile that knows where you are — it gets the strong
-   navy surface. */
+   pine surface. */
 .tile--accent {
   background: var(--strong-bg);
   border-color: transparent;
@@ -874,15 +1083,15 @@ a.tile:not([href]) {
 }
 
 .chip[aria-pressed="true"] {
-  background: var(--navy-700);
-  border-color: var(--navy-700);
+  background: var(--pine-700);
+  border-color: var(--pine-700);
   color: #fff;
 }
 
 :root[data-theme="dark"] .chip[aria-pressed="true"] {
   background: var(--gold);
   border-color: var(--gold);
-  color: var(--navy-900);
+  color: var(--pine-900);
 }
 
 .chip__count {
@@ -1109,7 +1318,7 @@ a.tile:not([href]) {
   min-width: 2.5em;
   padding: 2px 9px;
   border-radius: 9px;
-  background: var(--navy-700);
+  background: var(--pine-700);
   font-size: var(--fs-md);
   font-weight: 700;
   line-height: 1.5;
@@ -1568,7 +1777,7 @@ a.tile:not([href]) {
   max-width: calc(100vw - 2 * var(--gutter));
   padding: var(--sp-2) var(--sp-4);
   min-height: 46px;
-  background: var(--navy-700);
+  background: var(--pine-700);
   color: #fff;
   border-radius: var(--r-full);
   box-shadow: var(--shadow-3);
@@ -1681,7 +1890,7 @@ a.tile:not([href]) {
   background: var(--gold);
 }
 
-.prose a {
+.prose a:not(.btn) {
   color: var(--accent);
   font-weight: 600;
   text-underline-offset: 3px;
@@ -2210,25 +2419,7 @@ a.tile:not([href]) {
   stroke: none;
 }
 
-/* Circle portrait inside the existing .seal frame. */
-.seal__img--photo {
-  object-fit: cover;
-}
-
-/* The brand mark, pinned to the portrait's rim. */
-.seal__badge {
-  position: absolute;
-  z-index: 1;
-  inset-block-end: 9%;
-  inset-inline-end: -3%;
-  width: 24%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--seal-line), var(--shadow-2);
-}
-
-/* Arch: the full-length cut-out standing on a navy stage. The rounded top is
+/* Arch: the full-length cut-out standing on a pine stage. The rounded top is
    a full semicircle at any width (radius larger than half the box). */
 .portrait {
   position: relative;
@@ -2437,12 +2628,12 @@ a.tile:not([href]) {
   }
 
   .brand__mark {
-    width: 38px;
+    width: 42px;
     height: 38px;
   }
 
   .brand__name {
-    font-size: var(--fs-md);
+    font-size: var(--fs-lg);
   }
 
   .header__actions .icon-btn {
@@ -2454,10 +2645,10 @@ a.tile:not([href]) {
 /* ==========================================================================
    The stage, the paper and the gold
    --------------------------------------------------------------------------
-   The brand mark is burgundy and gold on deep navy, so the site is built the
-   same way: the hero, the page heads, the contact band and the footer stand on
-   the navy stage (--navy-stage, identical in both themes), and everything a
-   student works with — search results, cards, filters — stays on paper.
+   The logo is deep pine and gold on white, so the site is built the same way:
+   the page heads, the contact band and the footer stand on the pine stage
+   (--stage-bg, identical in both themes), and everything a student works
+   with — the home hero, search results, cards, filters — stays on paper.
    Gold is never a surface: it is a rim, a hairline or a figure.
    ========================================================================== */
 
@@ -2472,10 +2663,10 @@ a.tile:not([href]) {
   background: var(--header-bg);
   backdrop-filter: saturate(1.6) blur(14px);
   -webkit-backdrop-filter: saturate(1.6) blur(14px);
-  /* A burgundy–gold thread across the very top: the mark's two colours. */
+  /* A pine–gold thread across the very top: the logo’s two colours. */
   border-block-start: 3px solid;
-  border-image: linear-gradient(90deg, var(--wine-700), var(--gold-400) 50%, var(--wine-700)) 1;
-  box-shadow: 0 1px 0 var(--border), 0 14px 30px -24px rgba(24, 34, 52, 0.55);
+  border-image: linear-gradient(90deg, var(--emerald-700), var(--gold-400) 50%, var(--emerald-700)) 1;
+  box-shadow: 0 1px 0 var(--border), 0 14px 30px -24px rgba(8, 44, 31, 0.55);
 }
 
 .nav a {
@@ -2596,8 +2787,8 @@ a.tile:not([href]) {
 }
 
 .on-stage .eyebrow {
-  background: var(--on-navy-glass);
-  border-color: var(--on-navy-line-strong);
+  background: var(--on-pine-glass);
+  border-color: var(--on-pine-line-strong);
   color: var(--gold-200);
   box-shadow: none;
 }
@@ -2666,8 +2857,8 @@ a.tile:not([href]) {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: var(--navy-stage);
-  color: var(--on-navy);
+  background: var(--stage-bg);
+  color: var(--on-pine);
 }
 
 /* The star lattice, kept to the side the portrait stands on so it never sits
@@ -2699,75 +2890,100 @@ a.tile:not([href]) {
 }
 
 .on-stage kbd {
-  background: var(--on-navy-glass);
-  border-color: var(--on-navy-line-strong);
-  color: var(--on-navy-2);
+  background: var(--on-pine-glass);
+  border-color: var(--on-pine-line-strong);
+  color: var(--on-pine-2);
 }
 
 .on-stage .breadcrumb {
-  color: var(--on-navy-3);
+  color: var(--on-pine-3);
 }
 
 .on-stage .breadcrumb a:hover {
-  color: var(--on-navy);
+  color: var(--on-pine);
 }
 
 /* --------------------------------------------------------------------------
    Home hero
    -------------------------------------------------------------------------- */
 
+.hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-block-end: var(--sp-4);
+  padding: 6px var(--sp-4);
+  border-radius: var(--r-full);
+  background: var(--pine-700);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: #fff;
+  box-shadow: 0 10px 20px -12px rgba(4, 69, 50, 0.7);
+}
+
+.hero__kicker .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--gold-300);
+}
+
 .hero__title {
   margin-block-end: var(--sp-4);
   font-size: var(--fs-hero);
   line-height: 1.2;
   letter-spacing: -0.02em;
-  color: var(--on-navy);
+  color: var(--pine-700);
 }
 
-/* His name in brushed gold. The block padding widens the painted area so the
-   clipped gradient still covers Arabic descenders. */
-.hero__title em {
+:root[data-theme="dark"] .hero__title {
+  color: var(--ink);
+}
+
+.hero__with {
+  display: block;
+  margin-block-start: 0.3em;
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+
+/* His name on the gold pill, as on the banner. */
+.hero__with em {
+  display: inline-block;
+  margin-inline-start: 0.25em;
+  padding: 0.1em 0.7em 0.16em;
+  border-radius: var(--r-full);
+  background: linear-gradient(100deg, #f5d776 0%, #dea20e 45%, #f2c94f 100%);
   font-style: normal;
-  padding-block: 0.16em;
-  color: var(--gold-300);
-  background: linear-gradient(100deg, #f3e4c6 0%, #c9a16f 42%, #ecdcc0 78%, #c9a16f 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  font-weight: 700;
+  color: var(--pine-900);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 10px 18px -12px rgba(186, 137, 7, 0.9);
 }
 
-@media (forced-colors: active) {
-  .hero__title em {
-    background: none;
-    -webkit-text-fill-color: currentColor;
-  }
-}
-
-.hero__byline {
-  margin-block-end: var(--sp-4);
+.hero__lead {
+  max-width: 56ch;
+  margin-inline: auto;
+  margin-block-end: var(--sp-6);
   font-size: var(--fs-md);
-  line-height: 1.6;
-  color: var(--on-navy-2);
+  line-height: var(--lh-normal);
+  color: var(--ink-2);
+  text-wrap: pretty;
 }
 
-.hero__byline a {
-  color: var(--on-navy);
+.hero__lead a {
+  color: var(--ink);
   font-weight: 700;
   text-decoration-color: var(--gold-400);
   text-decoration-thickness: 2px;
   text-underline-offset: 5px;
 }
 
-.hero__lead {
-  max-width: 52ch;
-  margin-inline: auto;
-  margin-block-end: var(--sp-6);
-  font-size: var(--fs-lg);
-  line-height: var(--lh-snug);
-  color: var(--on-navy-2);
-  text-wrap: balance;
+@media (min-width: 960px) {
+  .hero__lead {
+    margin-inline: 0;
+    font-size: var(--fs-lg);
+  }
 }
 
 .search {
@@ -2777,15 +2993,15 @@ a.tile:not([href]) {
   gap: var(--sp-2);
   padding: 7px;
   background: var(--surface);
-  border: 1px solid var(--on-navy-line-strong);
+  border: 1.5px solid var(--border-strong);
   border-radius: var(--r-lg);
-  box-shadow: 0 28px 56px -24px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.18);
+  box-shadow: var(--shadow-2);
   transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 
 .search:focus-within {
-  border-color: var(--gold-400);
-  box-shadow: 0 28px 56px -24px rgba(0, 0, 0, 0.7), 0 0 0 4px rgba(220, 193, 152, 0.32);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-2), 0 0 0 4px var(--accent-soft);
 }
 
 .hero__hint {
@@ -2796,17 +3012,20 @@ a.tile:not([href]) {
   gap: var(--sp-2);
   margin-block-start: var(--sp-3);
   font-size: var(--fs-xs);
-  color: var(--on-navy-3);
+  color: var(--ink-3);
 }
 
-/* Four figures in one glass strip: two per row on a phone, one row above. */
+/* Four figures in one strip: two per row on a phone, one row above. */
 .hero__stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-block-start: var(--sp-6);
-  background: var(--on-navy-glass);
-  border: 1px solid var(--on-navy-line);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
   overflow: hidden;
 }
 
@@ -2817,28 +3036,37 @@ a.tile:not([href]) {
   padding: var(--sp-3) var(--sp-4);
   font-size: var(--fs-xs);
   line-height: 1.4;
-  color: var(--on-navy-3);
+  color: var(--ink-3);
 }
 
 .hero__stats li:nth-child(even) {
-  border-inline-start: 1px solid var(--on-navy-line);
+  border-inline-start: 1px solid var(--border);
 }
 
 .hero__stats li:nth-child(n + 3) {
-  border-block-start: 1px solid var(--on-navy-line);
+  border-block-start: 1px solid var(--border);
 }
 
 .hero__stats b {
+  white-space: nowrap;
   font-size: var(--fs-2xl);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
-  color: var(--on-navy);
+  color: var(--pine-700);
+}
+
+:root[data-theme="dark"] .hero__stats b {
+  color: var(--ink);
 }
 
 /* The shortlist is the figure worth reading twice. */
-.hero__stats-key b {
-  color: var(--gold-300);
+.hero__stats .hero__stats-key b {
+  color: var(--gold-700);
+}
+
+:root[data-theme="dark"] .hero__stats .hero__stats-key b {
+  color: var(--gold);
 }
 
 /* The date is a phrase, not a figure — keep it from dwarfing the counts. */
@@ -2859,7 +3087,7 @@ a.tile:not([href]) {
 
   .hero__stats li:nth-child(n) {
     border-block-start: 0;
-    border-inline-start: 1px solid var(--on-navy-line);
+    border-inline-start: 1px solid var(--border);
   }
 
   .hero__stats li:first-child {
@@ -2867,138 +3095,16 @@ a.tile:not([href]) {
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 960px) {
   .hero__hint {
     justify-content: flex-start;
   }
 
-  .hero__lead {
-    margin-inline: 0;
-  }
-
   .hero__stats {
     width: fit-content;
-    margin-block-start: var(--sp-8);
   }
 }
 
-/* ---- The portrait --------------------------------------------------------- */
-
-/* A warm light behind him, so the navy suit separates from the navy stage. */
-.hero__brand::before {
-  content: "";
-  position: absolute;
-  inset: -22%;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(201, 161, 111, 0.24), transparent 72%);
-  pointer-events: none;
-}
-
-.seal {
-  position: relative;
-  width: 124px;
-  aspect-ratio: 1;
-  max-width: 100%;
-  padding: 4px;
-  border-radius: 50%;
-  background: var(--metal);
-  box-shadow: 0 30px 60px -26px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.06);
-}
-
-/* A navy gap between the photo and the gold rim, as on a struck medal. */
-.seal__img {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: #fff;
-  border: 3px solid #162036;
-}
-
-/* Orbit rings: one dashed and slowly turning, one solid hairline. Purely
-   decorative, and frozen by the reduced-motion rule in base.css. */
-.seal::before,
-.seal::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.seal::before {
-  inset: -12px;
-  border: 1.5px dashed var(--on-navy-line-strong);
-  animation: orbit 90s linear infinite;
-}
-
-.seal::after {
-  inset: -24px;
-  border: 1px solid var(--on-navy-line);
-}
-
-.seal__caption {
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline: -100%;
-  margin-inline: auto;
-  width: max-content;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-1);
-  padding: 4px var(--sp-3);
-  background: var(--surface);
-  border: 1px solid var(--gold-400);
-  border-radius: var(--r-full);
-  box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.7);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  color: var(--ink);
-  white-space: nowrap;
-}
-
-.seal__caption span {
-  font-weight: 500;
-  color: var(--ink-3);
-}
-
-@media (min-width: 560px) and (max-width: 899px) {
-  .seal {
-    width: 156px;
-    padding: 5px;
-  }
-
-  .seal::before {
-    inset: -16px;
-  }
-
-  .seal::after {
-    inset: -32px;
-  }
-}
-
-@media (min-width: 900px) {
-  .seal {
-    width: clamp(270px, 26vw, 340px);
-    padding: 6px;
-  }
-
-  .seal__img {
-    border-width: 5px;
-  }
-
-  .seal::before {
-    inset: -22px;
-  }
-
-  .seal::after {
-    inset: -44px;
-  }
-
-  .seal__caption {
-    padding: var(--sp-2) var(--sp-5);
-    font-size: var(--fs-sm);
-  }
-}
 
 :root[data-theme="dark"] .card__number b {
   background: var(--surface-2);
@@ -3008,7 +3114,7 @@ a.tile:not([href]) {
 
 :root[data-theme="dark"] .card--done .card__number b {
   background: var(--gold);
-  color: var(--navy-900);
+  color: var(--pine-900);
   box-shadow: none;
 }
 
@@ -3189,7 +3295,7 @@ a.tile:not([href]) {
    -------------------------------------------------------------------------- */
 
 .profile__name {
-  color: var(--on-navy);
+  color: var(--on-pine);
 }
 
 .profile__name-role {
@@ -3227,12 +3333,12 @@ a.tile:not([href]) {
   margin-inline: auto;
   font-size: var(--fs-lg);
   line-height: var(--lh-snug);
-  color: var(--on-navy-2);
+  color: var(--on-pine-2);
   text-wrap: balance;
 }
 
 .profile .profile__lead strong {
-  color: var(--on-navy);
+  color: var(--on-pine);
 }
 
 @media (min-width: 900px) {
@@ -3242,15 +3348,15 @@ a.tile:not([href]) {
   }
 }
 
-/* The arch is navy too, so on the stage it takes a lighter field and a gold
+/* The arch is pine too, so on the stage it takes a lighter field and a gold
    edge to stand apart from it. */
 .on-stage .arch {
   background: var(--stage-lift);
-  box-shadow: 0 0 0 1px var(--on-navy-line-strong), 0 34px 64px -30px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 0 0 1px var(--on-pine-line-strong), 0 34px 64px -30px rgba(0, 0, 0, 0.85);
 }
 
 .on-stage .portrait__orbit {
-  border-color: var(--on-navy-line-strong);
+  border-color: var(--on-pine-line-strong);
 }
 
 .on-stage .portrait__caption {
@@ -3265,7 +3371,7 @@ a.tile:not([href]) {
   font-size: var(--fs-hero);
   line-height: 1.2;
   letter-spacing: -0.02em;
-  color: var(--on-navy);
+  color: var(--on-pine);
 }
 
 .page-head__lead {
@@ -3273,7 +3379,7 @@ a.tile:not([href]) {
   margin-block-start: var(--sp-3);
   font-size: var(--fs-lg);
   line-height: var(--lh-snug);
-  color: var(--on-navy-2);
+  color: var(--on-pine-2);
 }
 
 /* --------------------------------------------------------------------------
@@ -3289,11 +3395,11 @@ a.tile:not([href]) {
   align-items: center;
   justify-items: center;
   padding: clamp(var(--sp-6), 4vw, var(--sp-10));
-  background: var(--navy-stage);
-  border: 1px solid var(--on-navy-line-strong);
+  background: var(--stage-bg);
+  border: 1px solid var(--on-pine-line-strong);
   border-radius: var(--r-xl);
   box-shadow: var(--shadow-3);
-  color: var(--on-navy);
+  color: var(--on-pine);
   text-align: center;
 }
 
@@ -3327,7 +3433,7 @@ a.tile:not([href]) {
 
 .contact-card__lead {
   max-width: 58ch;
-  color: var(--on-navy-2);
+  color: var(--on-pine-2);
   line-height: var(--lh-snug);
 }
 
@@ -3339,7 +3445,7 @@ a.tile:not([href]) {
   font-size: var(--fs-2xl);
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: var(--on-navy);
+  color: var(--on-pine);
   text-decoration: underline;
   text-decoration-color: var(--gold-400);
   text-decoration-thickness: 2px;
@@ -3362,8 +3468,8 @@ a.tile:not([href]) {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: var(--navy-stage);
-  color: var(--on-navy-2);
+  background: var(--stage-bg);
+  color: var(--on-pine-2);
 }
 
 .site-footer::before {
@@ -3409,21 +3515,30 @@ a.tile:not([href]) {
   text-decoration: none;
 }
 
+/* The logo's greens vanish on pine, so the symbol stands on a white tile. */
 .footer__brand img {
-  width: 60px;
-  height: 60px;
+  width: 68px;
+  height: 68px;
   flex: none;
-  border-radius: 50%;
+  padding: 7px;
+  object-fit: contain;
+  border-radius: 18px;
   background: #fff;
-  box-shadow: 0 0 0 2px #162036, 0 0 0 3.5px var(--gold-400), 0 14px 26px -14px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 0 0 1.5px var(--gold-400), 0 14px 26px -14px rgba(0, 0, 0, 0.8);
 }
 
 .footer__name {
   display: block;
-  font-size: var(--fs-xl);
+  font-size: var(--fs-2xl);
   font-weight: 700;
   line-height: 1.3;
-  color: var(--on-navy);
+  color: var(--on-pine);
+}
+
+.footer__name span {
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--gold-300);
 }
 
 .footer__sub {
@@ -3437,14 +3552,14 @@ a.tile:not([href]) {
   margin-block-start: var(--sp-4);
   font-size: var(--fs-md);
   line-height: var(--lh-normal);
-  color: var(--on-navy-2);
+  color: var(--on-pine-2);
 }
 
 .footer__title {
   margin-block-end: var(--sp-4);
   font-size: var(--fs-lg);
   font-weight: 700;
-  color: var(--on-navy);
+  color: var(--on-pine);
 }
 
 /* A short gold rule under each column title. */
@@ -3474,7 +3589,7 @@ a.tile:not([href]) {
   min-height: 38px;
   border-radius: var(--r-sm);
   font-size: var(--fs-md);
-  color: var(--on-navy-2);
+  color: var(--on-pine-2);
   text-decoration: none;
   transition: color var(--dur) var(--ease);
 }
@@ -3507,13 +3622,13 @@ a.tile:not([href]) {
   display: block;
   height: 1px;
   margin-block-end: var(--sp-5);
-  background: var(--on-navy-line);
+  background: var(--on-pine-line);
 }
 
 .footer__legal {
   font-size: var(--fs-xs);
   line-height: var(--lh-normal);
-  color: var(--on-navy-3);
+  color: var(--on-pine-3);
 }
 
 .footer__legal + .footer__legal {
@@ -3637,4 +3752,212 @@ a.tile:not([href]) {
 
 .index-more a:hover {
   color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   In the training hall — photographs of him teaching, on the stage
+   Six frames in one block: a large one, an upright one beside it, two small
+   ones stacked, and two wide ones underneath. Phones: two columns.
+   -------------------------------------------------------------------------- */
+
+.gallery {
+  padding-block: clamp(var(--sp-10), 6vw, var(--sp-16));
+}
+
+.gallery .section-head h2 {
+  color: var(--on-pine);
+}
+
+.gallery .section-head h2 em {
+  font-style: normal;
+  color: var(--gold-300);
+}
+
+.gallery .section-head__lead {
+  color: var(--on-pine-2);
+}
+
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: clamp(120px, 34vw, 190px);
+  grid-auto-flow: dense;
+  gap: var(--sp-3);
+}
+
+.shot {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--pine-900);
+  box-shadow: 0 0 0 1px var(--on-pine-line), 0 24px 40px -28px rgba(0, 0, 0, 0.9);
+}
+
+.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease);
+}
+
+.shot:hover img {
+  transform: scale(1.04);
+}
+
+/* Where the subject stands in each frame, so the crop keeps him in it. */
+.shot--booklets img {
+  object-position: 72% 30%;
+}
+
+.shot--students img {
+  object-position: 50% 26%;
+}
+
+.shot--group img {
+  object-position: 50% 64%;
+}
+
+.shot figcaption {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding: var(--sp-8) var(--sp-4) var(--sp-3);
+  background: linear-gradient(transparent, rgba(2, 30, 21, 0.86));
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: #fff;
+}
+
+/* A gold lozenge before each caption, the site's one ornament. */
+.shot figcaption::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-end: var(--sp-2);
+  border-radius: 1px;
+  background: var(--gold-400);
+  transform: rotate(45deg) translateY(-1px);
+}
+
+.shot--big,
+.shot--wide {
+  grid-column: span 2;
+}
+
+.shot--big,
+.shot--tall {
+  grid-row: span 2;
+}
+
+@media (min-width: 720px) {
+  .gallery__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: clamp(150px, 15.5vw, 215px);
+    gap: var(--sp-4);
+  }
+}
+
+.gallery__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3) var(--sp-4);
+  margin-block-start: clamp(var(--sp-6), 4vw, var(--sp-10));
+}
+
+.gallery__topics-label {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--on-pine-2);
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topics li {
+  padding: 6px var(--sp-4);
+  border: 1px solid var(--on-pine-line-strong);
+  border-radius: var(--r-full);
+  background: var(--on-pine-glass);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--on-pine);
+}
+
+/* --------------------------------------------------------------------------
+   About page: the text, and beside it the logo and a photograph
+   -------------------------------------------------------------------------- */
+
+.about {
+  display: grid;
+  gap: var(--sp-8);
+}
+
+.about__aside {
+  display: grid;
+  gap: var(--sp-5);
+  align-content: start;
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+/* The full logo, on the white it was drawn for, in both themes. */
+.brand-card {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-8) var(--sp-6) var(--sp-6);
+  border: 1px solid var(--gold-200);
+  border-radius: var(--r-xl);
+  background: radial-gradient(90% 70% at 50% 0%, #fbf3da, #fff 70%);
+  box-shadow: var(--shadow-2);
+  text-align: center;
+}
+
+.brand-card img {
+  width: min(220px, 62%);
+  height: auto;
+}
+
+.brand-card p {
+  padding-block-start: var(--sp-4);
+  border-block-start: 1px solid #ecdfb8;
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  color: #47594f;
+}
+
+.brand-card b {
+  font-size: var(--fs-lg);
+  color: #013d28;
+}
+
+.about__shot {
+  aspect-ratio: 3 / 2;
+  box-shadow: 0 0 0 1px var(--border), var(--shadow-2);
+}
+
+@media (min-width: 960px) {
+  .about {
+    grid-template-columns: minmax(0, 68ch) minmax(280px, 380px);
+    justify-content: space-between;
+    align-items: start;
+    gap: var(--sp-12);
+  }
+
+  .about__aside {
+    position: sticky;
+    top: calc(var(--header-h) + var(--sp-5));
+    margin-inline: 0;
+  }
 }

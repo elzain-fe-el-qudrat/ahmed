@@ -25,6 +25,8 @@ const TYPES = {
   '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
@@ -76,9 +78,33 @@ const server = http.createServer((req, res) => {
   res.end(body);
 });
 
-server.listen(PORT, HOST, () => {
-  console.log(`\n  العراب في القدرات — preview\n`);
-  console.log(`  http://${HOST}:${PORT}/\n`);
+// A preview left running in another terminal still holds the port. Rather than
+// crash with a stack trace, take the next free one (up to ten tries) and say so.
+// An explicit PORT is honoured as given: if that one is taken, stop and say why.
+const LAST_PORT = process.env.PORT ? PORT : PORT + 10;
+let port = PORT;
+
+server.on('error', (error) => {
+  if (error.code === 'EADDRINUSE' && port < LAST_PORT) {
+    console.log(`  port ${port} is busy (another preview is probably still running) — trying ${port + 1}`);
+    port += 1;
+    server.listen(port, HOST);
+    return;
+  }
+  if (error.code === 'EADDRINUSE') {
+    console.error(`\n  port ${port} is already in use.`);
+    console.error(`  Close the other preview, or pick a port:  $env:PORT=5000; npm run dev\n`);
+  } else {
+    console.error(`\n  could not start the preview: ${error.message}\n`);
+  }
+  process.exit(1);
+});
+
+server.on('listening', () => {
+  console.log(`\n  الزين في القدرات — preview\n`);
+  console.log(`  http://${HOST}:${port}/\n`);
   console.log(`  serving ${ROOT}`);
   console.log(`  press Ctrl+C to stop\n`);
 });
+
+server.listen(port, HOST);

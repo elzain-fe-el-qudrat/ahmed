@@ -1,4 +1,4 @@
-# العراب في القدرات — بوابة نماذج تجميعات اللفظي
+# الزين في القدرات — بوابة نماذج تجميعات اللفظي
 
 موقع ثابت بالكامل يجمع نماذج **تجميعات اللفظي** للأستاذ **أحمد طلعت ربيع** في صفحة واحدة،
 مع بحث فوري بالاسم أو بالرقم، وتصفية، ومتابعة تقدّم محفوظة على جهاز الطالب.
@@ -42,8 +42,9 @@ assets/
   js/app.js             state -> URL -> render; card building; filters; sheet
   js/ui.js              theme toggle + mobile nav (shared by all pages)
   fonts/                IBM Plex Sans Arabic, self-hosted and subset (tools/build-fonts.md)
-  img/                  logo seal (mark-*.webp), the teacher's photos
-                        (teacher-portrait-*, teacher-standing-*), favicons, OG cover
+  img/                  the logo (brand-mark-*, brand-lockup-*), the teacher's photos
+                        (teacher-portrait-*, teacher-standing-*, hero-*, photo-*),
+                        favicons, OG cover
   data/exams.json       GENERATED — do not edit by hand
 
 data/
@@ -57,11 +58,13 @@ tools/
   test-search.mjs       search + dataset tests (npm test)
   test-store.mjs        progress store tests (npm test)
   test-seo.mjs          structured data, FAQ parity, sitemap, robots, llms.txt (npm test)
+  test-ui.mjs           stylesheet guard rails: the search field keeps its own text colour (npm test)
   check-links.mjs       link validation, offline or over the network
   set-site-url.mjs      stamps the real site URL into canonical/OG/sitemap
   serve.mjs             zero-dependency local preview server
-  og-cover.template.html  source for assets/img/og-cover.jpg
-  build-photos.py       the teacher's photos -> assets/img (run only when a photo changes)
+  build-brand.py        the logo, the icons, the OG cover and the training-day photos
+                        -> assets/img (run only when the logo or a photo changes)
+  build-photos.py       his studio portrait and cut-out -> assets/img
   build-fonts.md        how to refetch and re-subset the fonts
 ```
 
@@ -107,7 +110,7 @@ A form whose question count differs from `questions_per_form` carries its own
 `meta.questionsMin` / `meta.questionsMax` the range, and every sentence about «13 سؤالًا»
 says «غالبًا» (most forms) once the counts vary.
 
-**2026-11-23 — the developed crash course («الأقسام الأكثر تكرارا مع العراب»).** 61 sections
+**2026-11-23 — the developed crash course («الأقسام الأكثر تكرارا»).** 61 sections
 were revised there; each got a new form that replaced the old one at the same number (the old
 forms are in the Drive subfolder «قديم», untouched), and sections **302–316** were added. The
 file keeps its name «روابط الفورمات 1-301.json» — `build-data.mjs` reads the largest export in
@@ -254,37 +257,42 @@ Jekyll would drop files and choke on the Arabic filenames under `data/source/`.
 
 ## Design system
 
-Tokens live in `assets/css/tokens.css`. The palette was sampled from the brand mark:
+Tokens live in `assets/css/tokens.css`. The palette was sampled from the logo:
 
 | Role | Light | Dark |
 | --- | --- | --- |
-| Navy (structure, text) | `#182234` | `#eef1f6` on `#0e1524` |
-| Burgundy (the one action colour) | `#7a2229` | `#a6303c` |
-| Gold (accent: numbers, completion, focus) | `#a87538` | `#ddb478` |
-| Paper | `#f7f5f1` / `#ffffff` | `#0e1524` / `#151e2f` |
+| Pine (structure, and the one action colour) | `#013d28` / `#0a583b` | `#1a7d59` on `#061c14` |
+| Ink (text) | `#10271e` | `#eef4f0` |
+| Gold (accent: numbers, completion, focus) | `#a87c08` / `#dea20e` | `#e6bf55` |
+| Paper | `#f8f5ee` / `#ffffff` | `#061c14` / `#0c2b20` |
 
-**The stage and the paper.** The brand mark is burgundy and gold on deep navy, so the
-pages are built the same way: the hero, the page heads, the contact band and the footer
-stand on the navy stage (`--navy-stage`, the same in both themes, written on with the
-`--on-navy*` inks so it cannot flip with the theme toggle), and everything a student
-works with — search results, cards, filters — stays on paper. Gold is a rim, a hairline
-or a figure (`--metal`, `--hairline`), never a surface. The eight-point star lattice
-(`--lattice`) is the one ornament; it is masked to the side the portrait stands on so
+**The stage and the paper.** The logo is deep pine and gold on white, so the pages are
+built the same way: the page heads, the photo gallery, the contact band and the footer
+stand on the pine stage (`--stage-bg`, the same in both themes, written on with the
+`--on-pine*` inks so it cannot flip with the theme toggle), and everything a student
+works with — the home hero, search results, cards, filters — stays on paper. Gold is a
+rim, a hairline or a figure (`--metal`, `--hairline`), never a surface. The eight-point
+star lattice (`--lattice`) is the one ornament; it is masked to the side the portrait stands on so
 it never sits behind body copy.
 
 Rules the implementation follows:
 
-- **Burgundy is only ever used for the primary action.** Gold is an accent, never a
-  surface. On the exam cards, where «ابدأ الاختبار» repeats hundreds of times, the
-  button is a burgundy *tint* that fills solid on hover, so the grid stays calm.
+- **Pine green is the one action colour; gold is an accent, never a surface.** Both
+  are sampled from the logo. On the exam cards, where «ابدأ الاختبار» repeats
+  hundreds of times, the button is a green *tint* that fills solid on hover, so the
+  grid stays calm.
 - **Minimum body size is 15px, minimum metadata size is 13px.** Nothing smaller.
 - **Every text colour meets WCAG AA (4.5:1)** against its own background, verified in
   both themes.
 - **Light is the default for every visitor**, whatever their operating system is set to.
   Dark is opt-in only, through the header toggle, and the choice is remembered.
-- **The logo always sits on a white disc** (`assets/img/mark-*.webp`, cut from the
-  original artwork) so it reads identically in both themes; only the rim, ring and
-  shadow around it adapt.
+- **The logo is drawn for white.** Its symbol is cut out of the artwork with a
+  transparent background (`assets/img/brand-mark-*.webp`) and sits straight on the
+  light header; on the dark header and on the pine footer it gets a white tile,
+  because its greens would vanish there.
+- **The site's copy of the logo has no palm and crossed swords.** That is the state
+  emblem, which the Saudi Ministry of Commerce bars from commercial use; the owner
+  supplied a version of the logo without it (`data/source/brand/logo-source.png`).
 
 ---
 
@@ -342,19 +350,17 @@ The site is built around **the teacher, not the platform**: the goal is that
 (ChatGPT, Gemini, Claude, Copilot, Perplexity) recognise, and that the 301 free
 forms read as *his* resource.
 
-**Name collision — read this first.** Another Saudi Qudurat brand already uses the
-name «العراب» (el3rab.com, and the @el3rab.academy accounts, which use the exact
-phrase «العراب في القدرات»). Searching «أحمد طلعت» alone returns an Egyptian actor
-and a surgeon. So every title, H1, JSON-LD `name` and the first line of llms.txt
-leads with **الأستاذ أحمد طلعت** and pairs the name with **القدرات**; the brand
-comes second. Ask the owner whether those accounts are his.
+**Lead with the man, not the brand.** Searching «أحمد طلعت» alone returns an
+Egyptian actor and a surgeon. So every title, H1, JSON-LD `name` and the first line
+of llms.txt leads with **الأستاذ أحمد طلعت** and pairs the name with **القدرات**;
+the brand «الزين في القدرات» comes second.
 
 **On-site (done)**
 
 | Signal | Where |
 | --- | --- |
 | One `Person` entity (`teacher.html#person`) reused by every page: `honorificPrefix`, `alternateName` (incl. English transliterations), `jobTitle` led by «مدرب القدرات», `hasOccupation`, `worksFor` Al-Majd, `knowsAbout`, `telephone`, `contactPoint` (WhatsApp), `makesOffer` → `Service` (no price), `sameAs` → Facebook, `image` | `index.html`, `teacher.html` |
-| The site is *his*: `WebSite.publisher`, `CollectionPage.author`, `LearningResource.author` all point at the Person; `Person.brand` carries «العراب في القدرات» | JSON-LD |
+| The site is *his*: `WebSite.publisher`, `CollectionPage.author`, `LearningResource.author` all point at the Person; `Person.brand` carries «الزين في القدرات» | JSON-LD |
 | `ProfilePage` with `mainEntity` + `primaryImageOfPage` (a text-free portrait — Google asks that images used in structured data carry no text) | `teacher.html` |
 | Titles/H1s lead with his name and «مدرب القدرات»; the home page carries a visible byline linking to his page | all pages |
 | Contact on every page: WhatsApp (`wa.me` with a prefilled message), `tel:` and Facebook, in the header, the footer and a contact card | all pages |
@@ -388,8 +394,23 @@ no testimonials).
 `tools/build-photos.py` turns the two originals into the web assets: the studio
 portrait becomes a circle (the slogan baked beside his head is painted out first,
 and the JPEG copy is a clean gold-ringed avatar for search results), and the
-full-length photo is cut out with `rembg` and framed in the navy arch. Run it only
-when a photo changes — the outputs are committed.
+full-length photo is cut out with `rembg` and framed in the
+pine arch. Run it only when a photo changes — the outputs are committed.
+
+**The identity and the training-day photos**
+
+`tools/build-brand.py` reads `data/source/brand/`: the logo (white turned into
+transparency; the symbol also saved on its own for the header and the icons), his
+banner (cropped to the 1200 × 630 link preview) and twelve photographs from one of
+his training days (resized to WebP; three get an extra crop for the home hero). The
+home hero, the «من قاعة التدريب» gallery on the home and teacher pages, and the
+about page use them. The students in those photographs are shown with the owner's
+say-so; take a frame out of `PHOTOS` and the page if anyone asks for it.
+
+The site was called something else before November 2026. The old name appears
+nowhere, by the owner's wish — `npm test` fails if it comes back. Progress saved
+under the old storage key is moved to the new one on a student's next visit
+(`assets/js/store.js`).
 
 **Readable without JavaScript.** The home page builds its cards in the browser, so the
 HTML a crawler receives names no form. Google renders JavaScript eventually; GPTBot,

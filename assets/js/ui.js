@@ -4,7 +4,7 @@
  * in <head> so the page never flashes the wrong palette.
  */
 
-const THEME_KEY = 'arrab-qudurat:theme';
+const THEME_KEY = 'alzain-qudurat:theme';
 
 /** Light unless the visitor has explicitly switched to dark. The OS setting is ignored. */
 function currentTheme() {

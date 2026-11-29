@@ -8,7 +8,10 @@
  * the visit.
  */
 
-const KEY = 'arrab-qudurat:v1';
+const KEY = 'alzain-qudurat:v1';
+// Progress saved before the site was renamed lives under this key. It is read
+// once, moved to KEY and removed, so nobody loses what they had ticked off.
+const LEGACY_KEY = 'arrab-qudurat:v1';
 
 /**
  * A brand-new state object. Built by a function rather than spread from a
@@ -59,6 +62,14 @@ function read() {
   let raw = null;
   try {
     raw = localStorage.getItem(KEY);
+    if (raw === null) {
+      const old = localStorage.getItem(LEGACY_KEY);
+      if (old !== null) {
+        raw = old;
+        localStorage.setItem(KEY, old);
+        localStorage.removeItem(LEGACY_KEY);
+      }
+    }
   } catch {
     available = false; // blocked storage: stay in memory
     return cache;

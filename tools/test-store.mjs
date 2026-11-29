@@ -8,7 +8,7 @@
  * keeps its state at module level exactly as it does in the page.
  */
 
-const KEY = 'arrab-qudurat:v1';
+const KEY = 'alzain-qudurat:v1';
 
 let pass = 0;
 let fail = 0;
@@ -210,6 +210,19 @@ console.log('\nsaving before the tab is hidden');
   store.setDone(13, true);
   store.reload();
   assert('reload() keeps unsaved changes', store.isDone(13) === true);
+}
+
+console.log('\nprogress saved before the site was renamed');
+{
+  // The site used to be stored under another key. A returning student's ticks
+  // must move to the new one, not vanish with the old name.
+  const LEGACY_KEY = 'arrab-qudurat:v1';
+  localStorage.map.clear();
+  localStorage.setItem(LEGACY_KEY, JSON.stringify({ v: 1, done: { 5: 1 }, fav: { 9: 1 }, opened: {}, last: 5 }));
+  const store = await load('legacy');
+  assert('old progress is still there', store.isDone(5) === true && store.isFav(9) === true);
+  assert('it now lives under the new key', saved()?.done?.[5] === 1);
+  assert('the old key is removed', localStorage.getItem(LEGACY_KEY) === null);
 }
 
 console.log(`\n${pass} passed, ${fail} failed\n`);

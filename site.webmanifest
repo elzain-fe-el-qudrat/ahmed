@@ -1,13 +1,13 @@
 {
-  "name": "العراب في القدرات — الأستاذ أحمد طلعت",
-  "short_name": "العراب في القدرات",
+  "name": "الزين في القدرات — الأستاذ أحمد طلعت",
+  "short_name": "الزين في القدرات",
   "description": "نماذج تجميعات اللفظي من إعداد الأستاذ أحمد طلعت، مدرب القدرات — ابحث عن النموذج وابدأ الاختبار مباشرة.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f5f1",
+  "background_color": "#f8f5ee",
   "theme_color": "#ffffff",
   "icons": [
     {

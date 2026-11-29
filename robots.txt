@@ -1,4 +1,4 @@
-# العراب في القدرات — tolerate every well-behaved crawler.
+# الزين في القدرات — tolerate every well-behaved crawler.
 User-agent: *
 Allow: /
 
