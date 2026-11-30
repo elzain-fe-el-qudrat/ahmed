@@ -27,6 +27,15 @@ photo changes — the outputs are committed.
    og-cover.jpg  (banner-source.png) — his own banner, cropped to 1200 x 630
    for link previews.
 
+   hero-banner-*.webp    the same banner, whole, as the home page's first screen
+   hero-banner-m-*.webp  (hero-phone.png) — the phone's first screen. The 16:9
+                         banner is 219px tall at 390px and any crop of it cuts the
+                         books and the clipboard in half, so a phone gets an upright
+                         poster of its own: the logo, the two pills, the four
+                         promises and the teacher. It is drawn in
+                         tools/hero-phone.html and rendered once to hero-phone.png
+                         (the command is at the top of that file).
+
 2. The photos  (twelve frames from one of his training days)
    Each is resized to two widths as WebP. Three get an extra crop for the home
    hero. Nothing is retouched.
@@ -124,6 +133,25 @@ def build_cover():
     print("og-cover : (1200, 630)")
 
 
+def build_hero_banner():
+    sizes = []
+    banner = Image.open(SRC / "banner-source.png").convert("RGB")  # 1672 x 941
+    for w in (1672, 1280, 960):
+        h = round(w * banner.height / banner.width)
+        banner.resize((w, h), Image.LANCZOS).save(
+            OUT / f"hero-banner-{w}.webp", "WEBP", quality=86, method=6
+        )
+        sizes.append((w, h))
+    phone = Image.open(SRC / "hero-phone.png").convert("RGB")  # 1260 x 1740
+    for w in (1170, 880, 600):
+        h = round(w * phone.height / phone.width)
+        phone.resize((w, h), Image.LANCZOS).save(
+            OUT / f"hero-banner-m-{w}.webp", "WEBP", quality=88, method=6
+        )
+        sizes.append((w, h))
+    print("hero     :", sizes)
+
+
 # --- 2. Photos -------------------------------------------------------------------
 
 # name -> (widths, crop box in source pixels or None)
@@ -174,4 +202,5 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     build_logo()
     build_cover()
+    build_hero_banner()
     build_photos()

@@ -307,6 +307,7 @@
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-3.5-3.5" />
         </symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6" /></symbol>
         <symbol id="i-close" viewBox="0 0 24 24">
           <path d="M6 6l12 12M18 6L6 18" />
         </symbol>
@@ -473,19 +474,55 @@
     </header>
 
     <main id="main">
-      <!-- ============================ Hero ============================ -->
+      <!-- ============================ Hero ============================
+           His own banner is the first screen. A wide screen gets all of it. A
+           phone gets an upright poster made of the same parts with the teacher
+           in the middle (tools/hero-phone.html): the 16:9 banner is too small to
+           read at 390px, and a crop of it cuts the books and the clipboard in
+           half. The title, the search and the figures sit on a dock that laps
+           over the picture's lower edge. -->
       <section class="hero" aria-labelledby="hero-title">
-        <div class="container hero__inner">
-          <div class="hero__copy">
-            <p class="hero__kicker">
-              <svg class="icon" aria-hidden="true"><use href="#i-book" /></svg>
-              الزين في القدرات · القسم اللفظي
-            </p>
+        <div class="hero__stage">
+          <div class="hero__frame">
+            <picture>
+              <source
+                media="(max-width: 699px)"
+                srcset="
+                  assets/img/hero-banner-m-600.webp   600w,
+                  assets/img/hero-banner-m-880.webp   880w,
+                  assets/img/hero-banner-m-1170.webp 1170w
+                "
+                sizes="100vw"
+                width="1170"
+                height="1616"
+              />
+              <img
+                class="hero__poster"
+                src="assets/img/hero-banner-1280.webp"
+                srcset="
+                  assets/img/hero-banner-960.webp   960w,
+                  assets/img/hero-banner-1280.webp 1280w,
+                  assets/img/hero-banner-1672.webp 1672w
+                "
+                sizes="(min-width: 1400px) 1320px, 96vw"
+                alt="الزين في القدرات — للقدرات، القسم اللفظي، مع الأستاذ أحمد طلعت: تأسيس شامل، شرح مبسّط، تدريبات مكثّفة، اختبارات محاكاة"
+                width="1672"
+                height="941"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
+          </div>
+        </div>
 
-            <h1 class="hero__title" id="hero-title">
-              تجميعات اللفظي
-              <span class="hero__with">مع الأستاذ <em>أحمد طلعت</em></span>
-            </h1>
+        <div class="container">
+          <div class="hero__dock">
+            <div class="hero__copy">
+              <h1 class="hero__title" id="hero-title">
+                تجميعات اللفظي
+                <span class="hero__with">مع الأستاذ <em>أحمد طلعت</em></span>
+              </h1>
+            </div>
 
             <p class="hero__lead">
               نماذج إلكترونية من إعداد <a href="teacher.html">الأستاذ أحمد طلعت ربيع</a>، مدرب القدرات
@@ -493,97 +530,65 @@
               برقمه وابدأ فورًا، وكلمة مرور كل نموذج تأخذها من الأستاذ.
             </p>
 
-            <form class="search" id="searchForm" role="search" autocomplete="off">
-              <svg class="icon search__icon" aria-hidden="true"><use href="#i-search" /></svg>
-              <label class="sr-only" for="searchInput">ابحث في النماذج</label>
-              <input
-                class="search__input"
-                id="searchInput"
-                type="search"
-                name="q"
-                placeholder="ابحث باسم النموذج أو رقمه"
-                enterkeyhint="search"
-                aria-describedby="searchHint"
-              />
-              <button
-                type="button"
-                class="icon-btn search__clear"
-                id="searchClear"
-                aria-label="مسح البحث"
-                hidden
-              >
-                <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
-              </button>
-              <button type="submit" class="btn btn--primary search__submit" aria-label="ابحث">
+            <div class="hero__find">
+              <p class="hero__find-label" aria-hidden="true">
                 <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
-                <span class="search__submit-label">ابحث</span>
-              </button>
-            </form>
+                ابحث عن نموذجك وابدأ الآن
+              </p>
 
-            <p class="hero__hint" id="searchHint">
-              مثال: الزلازل، أو <span class="tnum">47</span>
-              <span class="hero__hint-sep" aria-hidden="true">·</span>
-              <span class="hero__hint-key">اضغط <kbd>/</kbd> للانتقال إلى البحث</span>
-            </p>
-          </div>
+              <form class="search" id="searchForm" role="search" autocomplete="off">
+                <svg class="icon search__icon" aria-hidden="true"><use href="#i-search" /></svg>
+                <label class="sr-only" for="searchInput">ابحث في النماذج</label>
+                <input
+                  class="search__input"
+                  id="searchInput"
+                  type="search"
+                  name="q"
+                  placeholder="ابحث باسم النموذج أو رقمه"
+                  enterkeyhint="search"
+                  aria-describedby="searchHint"
+                />
+                <button
+                  type="button"
+                  class="icon-btn search__clear"
+                  id="searchClear"
+                  aria-label="مسح البحث"
+                  hidden
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+                </button>
+                <button type="submit" class="btn btn--primary search__submit" aria-label="ابحث">
+                  <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+                  <span class="search__submit-label">ابحث</span>
+                </button>
+              </form>
 
-          <!-- Two frames from one of his training days, and what he offers. -->
-          <div class="hero__visual">
-            <figure class="hero__shot hero__shot--main">
-              <img
-                src="assets/img/hero-main-720.webp"
-                srcset="
-                  assets/img/hero-main-480.webp   480w,
-                  assets/img/hero-main-720.webp   720w,
-                  assets/img/hero-main-1100.webp 1100w
-                "
-                sizes="(min-width: 1240px) 540px, (min-width: 960px) 44vw, 92vw"
-                alt="الأستاذ أحمد طلعت يشرح سؤالًا من القسم اللفظي على الشاشة"
-                width="720"
-                height="576"
-                fetchpriority="high"
-              />
-            </figure>
-            <figure class="hero__shot hero__shot--close">
-              <img
-                src="assets/img/hero-close-360.webp"
-                srcset="assets/img/hero-close-360.webp 360w, assets/img/hero-close-560.webp 560w"
-                sizes="(min-width: 960px) 190px, 31vw"
-                alt="الأستاذ أحمد طلعت يتحدث إلى طلابه"
-                width="360"
-                height="450"
-                decoding="async"
-              />
-            </figure>
-            <ul class="hero__board" aria-label="ما يقدّمه الأستاذ في دوراته">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>تأسيس شامل</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>شرح مبسّط</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>تدريبات مكثّفة</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>اختبارات محاكاة</li>
+              <p class="hero__hint" id="searchHint">
+                مثال: الزلازل، أو <span class="tnum">47</span>
+                <span class="hero__hint-sep" aria-hidden="true">·</span>
+                <span class="hero__hint-key">اضغط <kbd>/</kbd> للانتقال إلى البحث</span>
+              </p>
+            </div>
+
+            <ul class="hero__stats" id="heroStats">
+              <li>
+                <b class="tnum" data-stat="total">316</b>
+                <span data-unit="exam">نموذج اختبار</span>
+              </li>
+              <li class="hero__stats-key">
+                <b class="tnum" data-stat="priority">158</b>
+                <span data-unit="priority">الأكثر تكرارًا</span>
+              </li>
+              <li>
+                <b class="tnum" data-stat="questions">4,027</b>
+                <span data-unit="question">سؤالًا</span>
+              </li>
+              <li>
+                <b class="tnum"><time datetime="2026-11-23" data-stat="updated">23 نوفمبر 2026</time></b>
+                <span>آخر تحديث <span class="tnum" data-hijri>· 1448هـ</span></span>
+              </li>
             </ul>
-            <svg class="hero__spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M12 0c.9 6.6 4.5 10.9 12 12-7.5 1.1-11.100 5.400-12 12-.9-6.600-4.500-10.900-12-12C7.500 10.900 11.100 6.600 12 0z" />
-            </svg>
           </div>
-
-          <ul class="hero__stats" id="heroStats">
-            <li>
-              <b class="tnum" data-stat="total">316</b>
-              <span data-unit="exam">نموذج اختبار</span>
-            </li>
-            <li class="hero__stats-key">
-              <b class="tnum" data-stat="priority">158</b>
-              <span data-unit="priority">الأكثر تكرارًا</span>
-            </li>
-            <li>
-              <b class="tnum" data-stat="questions">4,031</b>
-              <span data-unit="question">سؤالًا</span>
-            </li>
-            <li>
-              <b class="tnum"><time datetime="2026-11-23" data-stat="updated">23 نوفمبر 2026</time></b>
-              <span>آخر تحديث <span class="tnum" data-hijri>· 1448هـ</span></span>
-            </li>
-          </ul>
         </div>
       </section>
 
@@ -808,14 +813,25 @@
             </p>
           </noscript>
 
-          <div id="scrollSentinel" aria-hidden="true"></div>
+          <!-- Fifty forms at a time, the same fifties the range chips name. -->
+          <nav class="pager" id="pager" aria-label="صفحات النماذج" hidden>
+            <p class="pager__meta" id="pagerMeta" role="status" aria-live="polite"></p>
 
-          <div class="load-more" id="loadMore" hidden>
-            <button type="button" class="btn btn--secondary" id="loadMoreBtn">
-              عرض المزيد من النماذج
-            </button>
-            <p class="load-more__meta" id="loadMoreMeta"></p>
-          </div>
+            <div class="pager__bar">
+              <button type="button" class="pager__step" id="pagerPrev">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron" /></svg>
+                <span>السابق</span>
+              </button>
+
+              <ol class="pager__pages" id="pagerPages"></ol>
+              <span class="pager__now tnum" id="pagerNow" aria-hidden="true"></span>
+
+              <button type="button" class="pager__step pager__step--next" id="pagerNext">
+                <span>التالي</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
+              </button>
+            </div>
+          </nav>
 
           <p class="index-more">
             <a href="forms.html">فهرس النماذج: كل العناوين في صفحة واحدة</a>

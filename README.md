@@ -22,7 +22,8 @@ There is nothing to install — every script is plain Node (>= 18) with zero dep
 ## How it is put together
 
 ```
-index.html              the portal: hero + search, quick access, filters, exam grid
+index.html              the portal: his banner as the first screen + search, quick access,
+                        filters, the exam grid fifty forms at a time
 teacher.html            الأستاذ — the teacher's profile page (Person / ProfilePage / FAQ schema)
 about.html              عن المنصة — how to use the site, FAQ (FAQPage schema)
 forms.html              GENERATED — every form title as static HTML (ItemList schema), for
@@ -62,6 +63,8 @@ tools/
   check-links.mjs       link validation, offline or over the network
   set-site-url.mjs      stamps the real site URL into canonical/OG/sitemap
   serve.mjs             zero-dependency local preview server
+  hero-phone.html       the phone's first-screen poster, as a drawing (rendered to
+                        data/source/brand/hero-phone.png, then cut by build-brand.py)
   build-brand.py        the logo, the icons, the OG cover and the training-day photos
                         -> assets/img (run only when the logo or a photo changes)
   build-photos.py       his studio portrait and cut-out -> assets/img
@@ -306,9 +309,9 @@ nothing, a second pass tolerates a one-character typo. Matches are highlighted o
 the original Arabic title via an index map, so folded characters still highlight
 correctly.
 
-**State lives in the URL.** `?q=…&range=…&status=…&sort=…` — any view can be shared,
-and the back button works. `#exam-47` deep-links to a specific form, loading more
-batches if needed.
+**State lives in the URL.** `?q=…&range=…&status=…&sort=…&page=…` — any view can be shared,
+and the back button works. `#exam-47` deep-links to a specific form, turning to the
+page it is on.
 
 **Progress is device-local.** «مُنجز», «المفضلة» and «آخر ما فتحت» are stored in
 `localStorage` only (`assets/js/store.js`). Nothing is ever sent anywhere. Every
@@ -334,8 +337,20 @@ is seen. The round checkbox on each card toggles the mark by hand at any time.
 - **«مسح الإنجاز»** clears done marks and history but keeps favourites, and is undoable
   from the toast.
 
-**Rendering is incremental.** 48 cards per batch, extended by an IntersectionObserver
-with an explicit «عرض المزيد» button as the accessible fallback.
+**The list is paged.** Fifty forms per page on every screen — the same fifties the range
+chips name (1–50, 51–100, …) — with numbered pages above 640px and «السابق / صفحة 3 من 7 /
+التالي» below it. The page is part of the URL (`?page=3`), filters and search start again from
+page 1, and a deep link to a form (`#exam-200`) turns to the page that form is on. `PAGE_SIZE`
+at the top of `assets/js/app.js` is the one number to change.
+
+**The first screen is his banner** (`data/source/brand/banner-source.png`). Wide screens get
+all of it (`hero-banner-*.webp`), sized from the viewport height too so the search dock under
+it is always on the first screen. A phone gets an upright poster of its own
+(`hero-banner-m-*.webp`): the 16:9 banner is 219px tall at 390px, and any crop of it cuts the
+books and the clipboard in half. The poster is drawn in `tools/hero-phone.html` from the same
+parts — logo, the two pills, the four promises — with the teacher in the middle, rendered once
+to `data/source/brand/hero-phone.png` (the command is at the top of that file) and cut to
+sizes by `tools/build-brand.py`.
 
 **Links are validated twice** — once at build time, once again before a card is
 rendered. Anything that is not a plain `https:` URL never becomes a clickable exam.

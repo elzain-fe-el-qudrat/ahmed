@@ -287,243 +287,167 @@
 
 /* --------------------------------------------------------------------------
    Hero (home)
-   On paper, like his banner: warm ivory, a pine swoosh in the corner, gold for
-   the name. The copy and the search stand on the reading side (right); two
-   frames from one of his training days stand on the left, with the four things
-   he promises pinned over them like a clipboard. The figures run underneath.
-   Phones: copy and search, then the photos, then the figures.
+   His banner is the first screen, whole, framed in gold on the pine stage. The
+   frame is sized from the viewport's height as well as its width, so the dock
+   under it — title, search, figures — always shows on the first screen instead
+   of waiting below the fold. A phone gets an upright poster of its own, edge to
+   edge (index.html swaps the file): the same logo, pills and promises, with the
+   teacher in the middle — and the search straight under the title.
    -------------------------------------------------------------------------- */
 
 .hero {
+  --hero-lap: 44px; /* how far the dock laps over the banner */
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  /* The bottom padding leaves room for the quick-access tiles, which overlap
-     the hero's lower edge. */
-  padding-block: clamp(var(--sp-6), 4vw, var(--sp-12)) calc(clamp(var(--sp-8), 5vw, var(--sp-12)) + var(--sp-8));
-  background: radial-gradient(70% 90% at 12% 30%, var(--gold-soft), transparent 70%), var(--bg-alt);
+  /* Room for the quick-access tiles, which overlap the hero's lower edge. */
+  padding-block-end: calc(var(--sp-10) + var(--sp-6));
+  background: var(--bg-alt);
   border-block-end: 1px solid var(--border);
 }
 
-/* The swoosh from the logo, in the corner the photos stand in. Physical
-   coordinates on purpose: the photos are on the left in this RTL layout. */
-.hero::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: -1;
-  width: clamp(170px, 36vw, 560px);
-  aspect-ratio: 520 / 300;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 300'%3E%3Cpath d='M0 0h520C430 20 380 95 270 110 150 127 70 150 0 300z' fill='%23013d28'/%3E%3Cpath d='M520 4C440 36 392 110 280 126 160 143 76 172 0 320' fill='none' stroke='%23dea20e' stroke-width='5'/%3E%3C/svg%3E")
-    no-repeat top left / contain;
-  pointer-events: none;
-}
-
-.hero__inner {
-  display: grid;
-  gap: var(--sp-8);
-}
-
-.hero__copy {
-  min-width: 0;
-  text-align: center;
-}
-
-/* ---- The photos -------------------------------------------------------------
-   One large frame; a smaller one hangs off its lower corner. The padding is the
-   room the hanging pieces need. */
-
-.hero__visual {
+.hero__stage {
   position: relative;
-  width: 100%;
-  max-width: 600px;
-  margin-inline: auto;
-  padding: 0 0 13% 7%;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--stage-bg);
 }
 
-.hero__shot {
-  margin: 0;
+.hero__frame {
+  position: relative;
+  margin: 0 auto;
+  background: #fbf3ea; /* the banner's own wall, while the file loads */
 }
 
-.hero__shot img {
+.hero__poster {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
 }
 
-.hero__shot--main {
+/* The dock: one card for the title, the search and the figures. */
+.hero__dock {
   position: relative;
-  aspect-ratio: 5 / 4;
+  z-index: 1;
+  display: grid;
+  /* A phone reads: title, search, then the paragraph. */
+  grid-template-areas: "copy" "find" "lead" "stats";
+  gap: var(--sp-4);
+  margin-block-start: calc(-1 * var(--hero-lap));
+  padding: var(--sp-5) var(--sp-4) var(--sp-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 22px;
   box-shadow: var(--shadow-3);
 }
 
-.hero__shot--main img {
-  border-radius: inherit;
-}
-
-/* A gold line that follows the frame, slipped down and to the side. */
-.hero__shot--main::before {
+/* The gold line along the dock's top edge, as on the banner's pills. */
+.hero__dock::before {
   content: "";
   position: absolute;
-  inset: 14px -12px -14px 12px;
-  z-index: -1;
-  border: 2px solid var(--gold-400);
-  border-radius: inherit;
+  inset-block-start: -1px;
+  inset-inline: 22px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--hairline);
 }
 
-.hero__shot--close {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 31%;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border: 5px solid var(--surface);
-  border-radius: 18px;
-  box-shadow: var(--shadow-3);
-  transform: rotate(-3deg);
+.hero__copy {
+  grid-area: copy;
+  min-width: 0;
+  text-align: center;
 }
 
-/* The clipboard from his banner: four promises, each ticked in gold. */
-.hero__board {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--sp-2) var(--sp-3);
-  margin: var(--sp-5) 0 0;
-  padding: var(--sp-4);
-  list-style: none;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-2);
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  color: var(--ink);
+.hero__find {
+  grid-area: find;
+  min-width: 0;
 }
 
-.hero__board li {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  white-space: nowrap;
+.hero__find-label {
+  display: none;
 }
 
-.hero__board .icon {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  padding: 3px;
-  border-radius: 6px;
-  background: var(--pine-700);
-  color: var(--gold-300);
-  stroke-width: 3;
-}
-
-/* The four-point star beside the logo's cap. */
-.hero__spark {
-  position: absolute;
-  top: -14px;
-  right: -6px;
-  width: 34px;
-  height: 34px;
-  fill: var(--gold-400);
-  filter: drop-shadow(0 4px 8px rgba(222, 162, 14, 0.4));
-}
-
-/* On a phone the board sits under the photos, clear of the hanging frame. */
-@media (max-width: 959px) {
-  .hero__visual {
-    padding-block-end: 0;
+/* From here up the whole banner is shown, clipboard included. */
+@media (min-width: 700px) {
+  /* Less of a lap here: the mug and the pen on the banner's desk stay whole. */
+  .hero {
+    --hero-lap: 20px;
   }
 
-  /* Measured from the top in the visual's own width (cqi), so it hangs off
-     the large frame's lower corner whatever is stacked underneath. */
-  .hero__visual {
-    container-type: inline-size;
+  .hero__stage {
+    padding: var(--sp-5) var(--gutter) var(--sp-12);
   }
 
-  .hero__shot--close {
-    bottom: auto;
-    top: 48cqi;
+  /* The star lattice of the other pine stages, fading towards the middle. */
+  .hero__stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: var(--lattice);
+    background-size: 96px 96px;
+    opacity: 0.1;
+    -webkit-mask-image: linear-gradient(90deg, #000, transparent 30%, transparent 70%, #000);
+    mask-image: linear-gradient(90deg, #000, transparent 30%, transparent 70%, #000);
+    pointer-events: none;
   }
 
-  .hero__board {
-    margin-left: 34%; /* clear of the hanging frame, which is on the left */
+  .hero__frame {
+    /* 1.777 is the banner's 16:9. 100vh is the fallback for browsers without
+       svh; the floor keeps the lettering readable in a very short window. */
+    width: min(100%, max(620px, min(1320px, calc((100vh - 290px) * 1.777))));
+    width: min(100%, max(620px, min(1320px, calc((100svh - 290px) * 1.777))));
+    overflow: hidden;
+    border-radius: clamp(16px, 2vw, 26px);
+    box-shadow: 0 0 0 1.5px rgba(236, 198, 94, 0.75), 0 0 0 7px rgba(236, 198, 94, 0.14),
+      0 40px 70px -34px rgba(0, 0, 0, 0.75);
   }
-}
 
-@media (max-width: 479px) {
-  .hero__board {
-    grid-template-columns: 1fr;
-    padding: var(--sp-3) var(--sp-4);
+  .hero__dock {
+    margin-block-start: calc(-1 * (var(--hero-lap) + var(--sp-12)));
+    padding: var(--sp-6);
   }
+
 }
 
 @media (min-width: 960px) {
-  .hero__inner {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  .hero__dock {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
     grid-template-areas:
-      "copy  visual"
-      "stats visual";
+      "copy  find"
+      "lead  find"
+      "stats stats";
     align-items: center;
-    column-gap: clamp(var(--sp-10), 6vw, var(--sp-16));
-    row-gap: var(--sp-6);
+    column-gap: clamp(var(--sp-8), 4vw, var(--sp-12));
+    row-gap: 0;
+    padding: var(--sp-6) var(--sp-8) 0;
   }
 
   .hero__copy {
-    grid-area: copy;
     align-self: end;
     text-align: start;
   }
 
-  .hero__visual {
-    grid-area: visual;
-    max-width: none;
-    padding: 5% 0 12% 8%;
-  }
-
-  .hero__stats {
-    grid-area: stats;
+  .hero__lead {
     align-self: start;
+    margin-block-end: var(--sp-5);
   }
 
-  /* Pinned over the top corner of the large frame. */
-  .hero__board {
-    position: absolute;
-    top: 0;
-    left: 0;
-    grid-template-columns: 1fr;
+  .hero__find-label {
+    display: flex;
+    align-items: center;
     gap: var(--sp-2);
-    margin: 0;
-    padding: var(--sp-5) var(--sp-4) var(--sp-4);
-    border-color: var(--gold-200);
-    border-radius: 14px;
-    box-shadow: var(--shadow-3);
+    margin-block-end: var(--sp-3);
+    font-size: var(--fs-md);
+    font-weight: 700;
+    color: var(--ink);
   }
 
-  /* The clip that holds the board. */
-  .hero__board::before {
-    content: "";
-    position: absolute;
-    top: -9px;
-    left: 50%;
-    width: 46px;
-    height: 16px;
-    border-radius: 6px 6px 3px 3px;
-    background: var(--metal);
-    box-shadow: 0 2px 4px rgba(8, 44, 31, 0.25);
-    transform: translateX(-50%);
+  .hero__find-label .icon {
+    width: 18px;
+    height: 18px;
+    color: var(--gold);
   }
 
-  .hero__spark {
-    top: calc(5% - 16px);
-    right: -14px;
-    width: 40px;
-    height: 40px;
-  }
 }
 
 /* ---- Search --------------------------------------------------------------- */
@@ -1516,23 +1440,154 @@ a.tile:not([href]) {
   }
 }
 
-/* ---- Load more -------------------------------------------------------------- */
+/* ---- Pager --------------------------------------------------------------------
+   The list is shown fifty forms at a time. Wide screens get numbered pages; a phone
+   gets two thumb-sized steps with "page 3 of 40" between them, because a row of
+   numbers that small is a row of missed taps.
+   -------------------------------------------------------------------------- */
 
-.load-more {
+.pager {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--sp-2);
-  padding-block: var(--sp-8);
+  gap: var(--sp-3);
+  padding-block: var(--sp-8) var(--sp-4);
 }
 
-.load-more[hidden] {
+.pager[hidden] {
   display: none;
 }
 
-.load-more__meta {
-  font-size: var(--fs-xs);
+.pager__meta {
+  margin: 0;
+  font-size: var(--fs-sm);
   color: var(--ink-3);
+}
+
+.pager__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  width: 100%;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  box-shadow: var(--shadow-2);
+}
+
+.pager__pages {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pager__now {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pager__step,
+.pager__page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--r-full);
+  background: transparent;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.pager__step {
+  gap: var(--sp-1);
+  padding-inline: var(--sp-4);
+  background: var(--accent-soft);
+  color: var(--accent-tint-ink);
+  font-weight: 700;
+}
+
+.pager__step .icon {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.4;
+}
+
+.pager__step--next {
+  background: var(--pine-700);
+  color: #fff;
+  box-shadow: var(--shadow-accent);
+}
+
+.pager__page {
+  min-width: 44px;
+  padding-inline: var(--sp-2);
+}
+
+.pager__gap {
+  min-width: 24px;
+  text-align: center;
+  color: var(--ink-3);
+  user-select: none;
+}
+
+.pager__page[aria-current="page"] {
+  background: var(--pine-700);
+  color: #fff;
+  box-shadow: inset 0 -3px 0 var(--gold-400);
+  cursor: default;
+}
+
+:root[data-theme="dark"] .pager__page[aria-current="page"],
+:root[data-theme="dark"] .pager__step--next {
+  background: var(--gold);
+  color: var(--pine-900);
+  box-shadow: none;
+}
+
+.pager__step:disabled {
+  background: transparent;
+  color: var(--ink-3);
+  box-shadow: none;
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .pager__page:not([aria-current="page"]):hover {
+    background: var(--surface-sunken);
+    color: var(--ink);
+  }
+
+  .pager__step:not(:disabled):hover {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+@media (min-width: 640px) {
+  .pager__bar {
+    width: auto;
+    justify-content: center;
+  }
+
+  .pager__pages {
+    display: flex;
+  }
+
+  .pager__now {
+    display: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -2927,9 +2982,11 @@ a.tile:not([href]) {
   color: var(--gold-300);
 }
 
+/* The banner above already carries the name at poster size, so the heading
+   here is a heading, not a second poster. */
 .hero__title {
-  margin-block-end: var(--sp-4);
-  font-size: var(--fs-hero);
+  margin-block-end: var(--sp-3);
+  font-size: var(--fs-display);
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--pine-700);
@@ -2941,8 +2998,8 @@ a.tile:not([href]) {
 
 .hero__with {
   display: block;
-  margin-block-start: 0.3em;
-  font-size: 0.5em;
+  margin-block-start: 0.35em;
+  font-size: 0.56em;
   font-weight: 600;
   letter-spacing: 0;
   color: var(--ink-2);
@@ -2962,9 +3019,10 @@ a.tile:not([href]) {
 }
 
 .hero__lead {
+  grid-area: lead;
   max-width: 56ch;
   margin-inline: auto;
-  margin-block-end: var(--sp-6);
+  margin-block-end: 0;
   font-size: var(--fs-md);
   line-height: var(--lh-normal);
   color: var(--ink-2);
@@ -2982,7 +3040,6 @@ a.tile:not([href]) {
 @media (min-width: 960px) {
   .hero__lead {
     margin-inline: 0;
-    font-size: var(--fs-lg);
   }
 }
 
@@ -3017,15 +3074,15 @@ a.tile:not([href]) {
 
 /* Four figures in one strip: two per row on a phone, one row above. */
 .hero__stats {
+  grid-area: stats;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
-  background: var(--surface);
+  background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  box-shadow: var(--shadow-1);
   overflow: hidden;
 }
 
@@ -3078,7 +3135,7 @@ a.tile:not([href]) {
 
 @media (min-width: 620px) {
   .hero__stats {
-    grid-template-columns: repeat(4, auto);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .hero__stats li {
@@ -3100,8 +3157,22 @@ a.tile:not([href]) {
     justify-content: flex-start;
   }
 
+  /* The dock's last row: the figures run edge to edge under a single rule. */
   .hero__stats {
-    width: fit-content;
+    margin-inline: calc(-1 * var(--sp-8));
+    background: var(--surface-2);
+    border: 0;
+    border-block-start: 1px solid var(--border);
+    border-radius: 0 0 21px 21px;
+  }
+
+  .hero__stats li {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: center;
+    gap: var(--sp-2);
+    padding-block: var(--sp-4);
+    font-size: var(--fs-sm);
   }
 }
 

@@ -3,8 +3,9 @@
  *
  * Static, data-driven, no framework. State lives in one object, is mirrored to
  * the URL (so any view is shareable and the back button works), and drives a
- * single render pass. Cards are cloned from a <template> and appended in
- * batches so 300+ records never block the first paint.
+ * single render pass. Cards are cloned from a <template>, one page at a time:
+ * 300+ forms in one endless column is a wall, so the list is paged and the
+ * page number lives in the URL like every other part of the view.
  *
  * Opening a form marks it done straight away (with an undo). Progress changes
  * never re-render the list: they repaint only the affected card, the counters
@@ -15,7 +16,12 @@
 import { parseQuery, searchExams, highlightRanges } from './search.js';
 import { store } from './store.js';
 
-const PAGE_SIZE = 48;
+/**
+ * Forms per page: fifty, on every screen — the same fifties the range chips
+ * name (1–50, 51–100, …), so "page 3" and "101–150" are the same forms.
+ */
+const PAGE_SIZE = 50;
+const pageSize = () => PAGE_SIZE;
 const DATA_URL = new URL('../data/exams.json', import.meta.url);
 
 /* -------------------------------------------------------------------------- */
@@ -40,10 +46,12 @@ const el = {
   emptyTerm: $('#emptyTerm'),
   suggestions: $('#emptySuggestions'),
   error: $('#errorState'),
-  loadMore: $('#loadMore'),
-  loadMoreBtn: $('#loadMoreBtn'),
-  loadMoreMeta: $('#loadMoreMeta'),
-  sentinel: $('#scrollSentinel'),
+  pager: $('#pager'),
+  pagerPrev: $('#pagerPrev'),
+  pagerNext: $('#pagerNext'),
+  pagerPages: $('#pagerPages'),
+  pagerNow: $('#pagerNow'),
+  pagerMeta: $('#pagerMeta'),
   rangeChips: $('#rangeChips'),
   controls: $('#filterControls'),
   controlsHome: $('#controlsHome'),
@@ -103,7 +111,7 @@ const el = {
 /* State                                                                       */
 /* -------------------------------------------------------------------------- */
 
-const DEFAULTS = { q: '', range: 'all', status: 'all', sort: 'number-asc', key: 'all' };
+const DEFAULTS = { q: '', range: 'all', status: 'all', sort: 'number-asc', key: 'all', page: 1 };
 
 const state = {
   ...DEFAULTS,
@@ -115,7 +123,6 @@ const state = {
   query: parseQuery(''),
   results: [],
   fuzzy: false,
-  shown: 0,
   /** Result count per status tab, under the current range, shortlist and search. */
   counts: { all: 0, todo: 0, done: 0, fav: 0 },
   /**
@@ -361,6 +368,10 @@ function readStateFromUrl() {
   // `?key=1` is the shareable link to the shortlist; anything else is "all".
   state.key = params.get('key') === '1' ? 'only' : 'all';
 
+  // Clamped to the real page count in compute(), once the results are known.
+  const page = Number(params.get('page'));
+  state.page = Number.isInteger(page) && page > 0 ? page : DEFAULTS.page;
+
   if (!['all', 'todo', 'done', 'fav'].includes(state.status)) state.status = 'all';
   if (!['number-asc', 'number-desc', 'title', 'recent', 'key'].includes(state.sort)) {
     state.sort = 'number-asc';
@@ -377,6 +388,7 @@ const syncUrl = debounce(() => {
     if (state[name] && state[name] !== DEFAULTS[name]) params.set(name, state[name]);
   }
   if (state.key === 'only') params.set('key', '1');
+  if (state.page > 1) params.set('page', String(state.page));
   const search = params.toString();
   const next = `${location.pathname}${search ? `?${search}` : ''}`;
   history.replaceState(null, '', next);
@@ -453,7 +465,11 @@ function compute() {
     state.results = results;
   }
 
-  state.shown = 0;
+  state.page = Math.min(Math.max(1, state.page), pageCount());
+}
+
+function pageCount() {
+  return Math.max(1, Math.ceil(state.results.length / pageSize()));
 }
 
 /* -------------------------------------------------------------------------- */
@@ -602,23 +618,84 @@ async function copyExamLink(exam) {
 /* Rendering                                                                   */
 /* -------------------------------------------------------------------------- */
 
-function appendBatch() {
-  const next = state.results.slice(state.shown, state.shown + PAGE_SIZE);
-  if (!next.length) return;
-
+/** The cards of the current page — and only those. */
+function renderPage() {
+  const size = pageSize();
+  const start = (state.page - 1) * size;
   const fragment = document.createDocumentFragment();
-  for (const exam of next) fragment.append(buildCard(exam));
-  el.grid.append(fragment);
-  state.shown += next.length;
+  for (const exam of state.results.slice(start, start + size)) fragment.append(buildCard(exam));
+  el.grid.replaceChildren(fragment);
+  renderPager();
+}
 
-  const remaining = state.results.length - state.shown;
-  el.loadMore.hidden = remaining <= 0;
-  if (remaining > 0) {
-    el.loadMoreMeta.textContent = `عُرض ${arabicNumber(state.shown)} من ${countPhrase(
-      state.results.length,
-      'exam',
-    )}`;
+/**
+ * Which page numbers get a button: the first, the last, the current one and
+ * its neighbours; `0` marks a gap. Short lists show every page.
+ */
+function pageWindow(current, total) {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const keep = new Set([1, 2, total - 1, total, current - 1, current, current + 1]);
+  // Near either end, widen the run so the bar keeps one width as you page.
+  if (current <= 4) for (let n = 1; n <= 5; n += 1) keep.add(n);
+  if (current >= total - 3) for (let n = total - 4; n <= total; n += 1) keep.add(n);
+  const pages = [...keep].filter((n) => n >= 1 && n <= total).sort((x, y) => x - y);
+  const out = [];
+  for (const n of pages) {
+    if (out.length && n - out[out.length - 1] > 1) out.push(0);
+    out.push(n);
   }
+  return out;
+}
+
+function renderPager() {
+  const total = pageCount();
+  const count = state.results.length;
+  el.pager.hidden = total <= 1;
+  if (total <= 1) return;
+
+  const size = pageSize();
+  const first = (state.page - 1) * size + 1;
+  const last = Math.min(count, state.page * size);
+
+  el.pagerPrev.disabled = state.page <= 1;
+  el.pagerNext.disabled = state.page >= total;
+  el.pagerNow.textContent = `صفحة ${arabicNumber(state.page)} من ${arabicNumber(total)}`;
+
+  el.pagerMeta.replaceChildren(
+    'النماذج ',
+    rangeElement(first, last),
+    ` من ${arabicNumber(count)}`,
+  );
+
+  const items = pageWindow(state.page, total).map((n) => {
+    const item = document.createElement('li');
+    if (n === 0) {
+      item.className = 'pager__gap';
+      item.setAttribute('aria-hidden', 'true');
+      item.textContent = '…';
+      return item;
+    }
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'pager__page tnum';
+    button.dataset.page = String(n);
+    button.textContent = arabicNumber(n);
+    button.setAttribute('aria-label', `الصفحة ${arabicNumber(n)}`);
+    if (n === state.page) button.setAttribute('aria-current', 'page');
+    item.append(button);
+    return item;
+  });
+  el.pagerPages.replaceChildren(...items);
+}
+
+/** Turn to a page: new cards, the URL, and the top of the list back in view. */
+function goToPage(page, { scroll = true } = {}) {
+  const next = Math.min(Math.max(1, page), pageCount());
+  if (next === state.page) return;
+  state.page = next;
+  renderPage();
+  syncUrl();
+  if (scroll) scrollToResults();
 }
 
 function renderCount() {
@@ -864,16 +941,21 @@ function renderControls() {
 function render() {
   el.grid.replaceChildren();
   el.grid.setAttribute('aria-busy', 'false');
-  el.loadMore.hidden = true;
+  el.pager.hidden = true;
   renderCount();
   renderActiveFilters();
   renderChips();
   renderControls();
   renderEmptyState();
-  if (state.results.length) appendBatch();
+  if (state.results.length) renderPage();
 }
 
+/**
+ * Something that decides WHICH forms are listed changed — the search, a
+ * filter, the order — so the list starts again from its first page.
+ */
 function applyChange({ scroll = false } = {}) {
+  state.page = 1;
   compute();
   render();
   syncUrl();
@@ -1124,7 +1206,7 @@ function flashCard(n) {
   return true;
 }
 
-/** Reveal a specific form number, loading more batches if it is further down. */
+/** Reveal a specific form number, turning to the page it is on. */
 function revealExam(n) {
   if (!state.byNumber.has(n)) return false;
   const index = state.results.findIndex((e) => e.n === n);
@@ -1137,11 +1219,7 @@ function revealExam(n) {
     applyChange();
     return revealExam(n);
   }
-  let guard = 0;
-  while (state.shown <= index && guard < 40) {
-    appendBatch();
-    guard += 1;
-  }
+  goToPage(Math.floor(index / pageSize()) + 1, { scroll: false });
   return flashCard(n);
 }
 
@@ -1293,139 +1371,12 @@ function bindEvents() {
     closeSheet();
   });
 
-  el.loadMoreBtn.addEventListener('click', () => {
-    const firstNew = state.shown;
-    appendBatch();
-    $$('.card', el.grid)[firstNew]?.querySelector('.card__cta')?.focus();
+  el.pagerPrev.addEventListener('click', () => goToPage(state.page - 1));
+  el.pagerNext.addEventListener('click', () => goToPage(state.page + 1));
+  el.pagerPages.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-page]');
+    if (button) goToPage(Number(button.dataset.page));
   });
-
-  el.sheetOpen.addEventListener('click', openSheet);
-  el.sheetClose.addEventListener('click', closeSheet);
-  el.sheetApply.addEventListener('click', closeSheet);
-  $('.sheet__backdrop', el.sheet).addEventListener('click', closeSheet);
-
-  onOpenLink(el.tileResume, () => {
-    const n = Number(el.tileResume.dataset.target);
-    if (n) examOpened(n);
-  });
-
-  onOpenLink(el.tileRandom, () => {
-    const n = Number(el.tileRandom.dataset.target);
-    if (n) examOpened(n, { random: true });
-  });
-
-  el.tileTodo.addEventListener('click', () => {
-    state.status = 'todo';
-    state.q = '';
-    el.search.value = '';
-    el.clear.hidden = true;
-    applyChange({ scroll: true });
-  });
-
-  el.tileFav.addEventListener('click', () => {
-    state.status = 'fav';
-    state.q = '';
-    el.search.value = '';
-    el.clear.hidden = true;
-    applyChange({ scroll: true });
-  });
-
-  // Reset is immediate and undoable — a confirmation dialog protects nothing
-  // that an undo does not protect better.
-  el.progressReset.addEventListener('click', () => {
-    const snapshot = store.snapshot();
-    store.resetProgress();
-    repaintCards();
-    refreshProgress();
-    const undo = toast('مُسح سجل الإنجاز، والمفضلة كما هي', {
-      duration: 8000,
-      action: {
-        label: 'تراجع',
-        onClick: () => {
-          store.restore(snapshot);
-          repaintCards();
-          refreshProgress();
-          toast('استُعيد سجل الإنجاز');
-        },
-      },
-    });
-    // The reset button disappears with the progress it reset; keep the
-    // keyboard focus somewhere useful instead of dropping it on <body>.
-    undo?.focus({ preventScroll: true });
-  });
-
-  el.toast.addEventListener('mouseenter', () => clearTimeout(toastHandle));
-  el.toast.addEventListener('mouseleave', () => {
-    if (el.toast.classList.contains('toast--visible')) scheduleToastHide(2500);
-  });
-  el.toast.addEventListener('focusin', () => clearTimeout(toastHandle));
-  el.toast.addEventListener('focusout', (event) => {
-    if (!el.toast.contains(event.relatedTarget) && el.toast.classList.contains('toast--visible')) {
-      scheduleToastHide(2500);
-    }
-  });
-
-  // "/" focuses search from anywhere; Escape clears it.
-  document.addEventListener('keydown', (event) => {
-    const tag = document.activeElement?.tagName;
-    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
-    if (event.key === '/' && !typing && !event.metaKey && !event.ctrlKey) {
-      event.preventDefault();
-      el.search.focus();
-      el.search.select();
-    } else if (event.key === 'Escape' && document.activeElement === el.search && el.search.value) {
-      el.search.value = '';
-      state.q = '';
-      el.clear.hidden = true;
-      applyChange();
-    }
-  });
-
-  window.addEventListener('popstate', () => {
-    readStateFromUrl();
-    el.search.value = state.q;
-    el.clear.hidden = !state.q;
-    compute();
-    render();
-  });
-
-  document.addEventListener('visibilitychange', () => {
-    const toastShown = el.toast.classList.contains('toast--visible');
-    if (document.visibilityState === 'hidden') {
-      if (toastShown) clearTimeout(toastHandle);
-      return;
-    }
-    // Back from the form: refresh the "opened…" times, and give the held
-    // confirmation (with its undo) a few seconds on screen.
-    repaintCards();
-    refreshProgress();
-    if (toastShown) scheduleToastHide(5000);
-  });
-
-  window.addEventListener('pageshow', (event) => {
-    if (!event.persisted) return;
-    // Restored from the back/forward cache: storage events were missed.
-    store.reload();
-    repaintCards();
-    refreshProgress();
-  });
-
-  // Another tab of the portal changed progress.
-  store.subscribe(() => {
-    repaintCards();
-    refreshProgress();
-  });
-
-  // Infinite scroll, with the button as the accessible fallback.
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting) && !el.loadMore.hidden) appendBatch();
-      },
-      { rootMargin: '600px 0px' },
-    );
-    observer.observe(el.sentinel);
-  }
 
   // Keep the controls in the right container when the viewport crosses 900px.
   const mq = window.matchMedia('(min-width: 900px)');
@@ -1550,7 +1501,7 @@ function showError() {
   el.grid.hidden = true;
   el.grid.setAttribute('aria-busy', 'false');
   el.empty.hidden = true;
-  el.loadMore.hidden = true;
+  el.pager.hidden = true;
   document.getElementById('quickAccess')?.setAttribute('hidden', '');
 
   // Without data these controls promise something the page cannot deliver.
@@ -1602,8 +1553,11 @@ async function boot() {
     el.search.value = state.q;
     el.clear.hidden = !state.q;
     refreshQuickAccess();
+    const askedPage = state.page;
     compute();
     render();
+    // A link to a page past the end lands on the last one; say so in the URL.
+    if (state.page !== askedPage) syncUrl();
 
     // Deep link: #exam-47 scrolls to and highlights that form.
     const hash = /^#exam-(\d+)$/.exec(location.hash);
