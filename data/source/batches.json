@@ -1,0 +1,234 @@
+{
+  "note": "دفعات أقسام جديدة لكل منها زر بجانب «الأكثر تكرارًا» يعرضها مكان القائمة بترقيم ملفها. تُبنى من tools/build-data.mjs. الأقسام التي ليس لها نموذج تبقى بدون رابط.",
+  "batches": [
+    {
+      "id": "6dec",
+      "title": "الأقسام الجديدة بتاريخ ٦ ديسمبر",
+      "label": "الأكثر تكرارًا الجديد ٦ ديسمبر",
+      "tag": "الجديد في الأكثر تكرارًا",
+      "date": "2026-12-06",
+      "updated": "2026-12-07",
+      "blurb": "أقسام التغييرات التي جمعها الأستاذ أحمد طلعت من اختبارات ٦ ديسمبر، بنفس ترقيم ملفها.",
+      "note": "الأقسام من ١٩ إلى ٢٤ ما زال تجميعها جاريًا بشكل أدق. السؤال الذي ليس له إجابة مؤكدة يظهر في النموذج بدون درجة، والقسم ٢٢ في الملف فقط لأنه لا أسئلة له بعد.",
+      "sections": [
+        {
+          "n": 1,
+          "title": "التركيز على الأولويات",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScoxfoMyuUU6sLKrJ64vUCzQCi4yym3x0mJcfwUHe2eS3iEmA/viewform",
+          "short": "https://forms.gle/nNFcfw7oqbptFXP46",
+          "questions": 7,
+          "graded": 7,
+          "verify": 1
+        },
+        {
+          "n": 2,
+          "title": "السراب",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSe7usrK3ps7iSaH4nnsqu9HRSIoisBfd10yuhp8onz6tkX0BA/viewform",
+          "short": "https://forms.gle/qcuZw5SfvQPtL17k7",
+          "questions": 5,
+          "graded": 3,
+          "verify": 0
+        },
+        {
+          "n": 3,
+          "title": "مرض الباركينسون",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSc82X7DpKWGNdA6bGwk5TWuMUbD1ssLBBmtEc2Sx1qeZ3CE4A/viewform",
+          "short": "https://forms.gle/NxriHC9m1mXryt5BA",
+          "questions": 5,
+          "graded": 5,
+          "verify": 0
+        },
+        {
+          "n": 4,
+          "title": "الغلاف الجوي",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSc9IKUMD7Am_Sw-hTE2I7z8ze9lAz6x-IU9eoHuvKYTi0TF4g/viewform",
+          "short": "https://forms.gle/MVUWQ4qbZnbKDvQB8",
+          "questions": 9,
+          "graded": 7,
+          "verify": 1
+        },
+        {
+          "n": 5,
+          "title": "جبل طويق",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScD0MS9b_ZSBkpFzbl2QNPaCHqew8gH34x8lAPWxqL0Dy5i7A/viewform",
+          "short": "https://forms.gle/RubtvqbvAyABFn6s8",
+          "questions": 7,
+          "graded": 6,
+          "verify": 1
+        },
+        {
+          "n": 6,
+          "title": "القهوة السعودية",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSchgqZMrq3kzBWFwR6oO4vO4uFV7sdVpE8v3dyLJYiko7takQ/viewform",
+          "short": "https://forms.gle/dcKL5mHTgiyuJDyRA",
+          "questions": 7,
+          "graded": 3,
+          "verify": 1
+        },
+        {
+          "n": 7,
+          "title": "المثقف",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfqR62_D8is4yylXcJ1pAmAag1znQg57CTT3FXdx0dMEg8fwQ/viewform",
+          "short": "https://forms.gle/7UAWBudefMPcHCbWA",
+          "questions": 5,
+          "graded": 5,
+          "verify": 1
+        },
+        {
+          "n": 8,
+          "title": "تاريخ السعودية",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScX0mik7eaiRMupBGvRh_PYJ6AMFMoGz5FWHc6iAivky06nOg/viewform",
+          "short": "https://forms.gle/47XL7KQoKg5RANQo8",
+          "questions": 5,
+          "graded": 5,
+          "verify": 0
+        },
+        {
+          "n": 9,
+          "title": "المهارات",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfxWoK8bcvULZIHvSU5BNBXpaZta_rhlh7zW87yU8x1ogFL7w/viewform",
+          "short": "https://forms.gle/Eoovniq2XUrqbrDT8",
+          "questions": 5,
+          "graded": 3,
+          "verify": 0
+        },
+        {
+          "n": 10,
+          "title": "وسائل حماية البيئة",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSep_6jtXugG3YD4IOFxHfMMDrpkNpar01tl6UsVCIjTVoqmLg/viewform",
+          "short": "https://forms.gle/y1M22q8NzkzKveDh7",
+          "questions": 3,
+          "graded": 0,
+          "verify": 0
+        },
+        {
+          "n": 11,
+          "title": "حفظ القرآن عند الأطفال",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdBnsD_fVTvF11ATk2R90an32VmWHPcQUiL27UrAEzvdftmMg/viewform",
+          "short": "https://forms.gle/NKeXTFBw1dJnNZbM6",
+          "questions": 8,
+          "graded": 5,
+          "verify": 1
+        },
+        {
+          "n": 12,
+          "title": "الحِلم والأناة",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSd3kbyJVput0P26NHdIV6fm1vnDewh5hjKtS62VjBhXF3Nscw/viewform",
+          "short": "https://forms.gle/wqPURgXNu4S3HSZu9",
+          "questions": 9,
+          "graded": 8,
+          "verify": 1
+        },
+        {
+          "n": 13,
+          "title": "التواضع",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdnsAI7l7Dw87x4rWzlbzO3gldl6SlrkQDDrHu9zeUSRFndGQ/viewform",
+          "short": "https://forms.gle/VkyzXDdL9ZfHbTc9A",
+          "questions": 4,
+          "graded": 2,
+          "verify": 0
+        },
+        {
+          "n": 14,
+          "title": "النجاح",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSew6-VqO9I1r4JQkYdHVgm6D09fa4q3SCQqhflUK2kEFT99XQ/viewform",
+          "short": "https://forms.gle/GdkgsaQcb3SQUATK6",
+          "questions": 5,
+          "graded": 2,
+          "verify": 0
+        },
+        {
+          "n": 15,
+          "title": "الضباب",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfjoKuzopb2-a-7YyXLcgGZZ_Dz3iHXq494YnYJR2C2M2IIHw/viewform",
+          "short": "https://forms.gle/Kr1Yb5x4ZLzmZApq9",
+          "questions": 6,
+          "graded": 4,
+          "verify": 1
+        },
+        {
+          "n": 16,
+          "title": "البراكين",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSd0Sq9yYKKtXkxRJk7OX0FycG-1I7zsi0Mc_rDGmFdx47uk3A/viewform",
+          "short": "https://forms.gle/k4H3KoQ4bjKvMgHq7",
+          "questions": 3,
+          "graded": 3,
+          "verify": 1
+        },
+        {
+          "n": 17,
+          "title": "اللطف في التعامل",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfFnF1eDAtIDDhTNVHVX1Q-CclFG01gUwYsH9hB6Oo8bGf0Ag/viewform",
+          "short": "https://forms.gle/mQj6xJgBMrTqkv836",
+          "questions": 4,
+          "graded": 4,
+          "verify": 1
+        },
+        {
+          "n": 18,
+          "title": "الأندلس",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScoUMCeYAaRNWdKr7rxYjX6KZ_5BPV7cNGKSdA0GYfOmVsX7A/viewform",
+          "short": "https://forms.gle/Conp9Xn933kugiCs5",
+          "questions": 6,
+          "graded": 6,
+          "verify": 1
+        },
+        {
+          "n": 19,
+          "title": "تأجيل الأعمال",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfUviIEDSzrolOPMQ39kQixh2r5yqzx_Ht7XJiXF84yOaOy4A/viewform",
+          "short": "https://forms.gle/rDTqku7Q4jrGzpTi6",
+          "questions": 5,
+          "graded": 3,
+          "verify": 1,
+          "pending": true
+        },
+        {
+          "n": 20,
+          "title": "المروءة",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfU3zhOtpJUi2RJMr84WFpazOjXpXffya1I--s6JBP6kQqS1w/viewform",
+          "short": "https://forms.gle/TGzrTNSTRtwXgjck9",
+          "questions": 1,
+          "graded": 1,
+          "verify": 1,
+          "pending": true
+        },
+        {
+          "n": 21,
+          "title": "النظام البيئي",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScrVmEMOMQzRWW8-IFzs79IgGfvyGaMqUFDJjI6A9gauUlhlg/viewform",
+          "short": "https://forms.gle/CnsqKtE7MMEqAqh76",
+          "questions": 2,
+          "graded": 1,
+          "verify": 0,
+          "pending": true
+        },
+        {
+          "n": 22,
+          "title": "الأنبياء",
+          "pending": true
+        },
+        {
+          "n": 23,
+          "title": "الكمبيوتر",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScWTQ2L12hAzMldUYtYum7WEFdR2EicoS6ygIszi9vEIcDbqw/viewform",
+          "short": "https://forms.gle/LyPfKvXVNRxQmgKn9",
+          "questions": 1,
+          "graded": 0,
+          "verify": 0,
+          "pending": true
+        },
+        {
+          "n": 24,
+          "title": "تربية الطفل",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSeg2J-cfaoPvuq4jOE760sn68bdN_VMX2wfcppVFaG8gPQzCQ/viewform",
+          "short": "https://forms.gle/HDMQU6mvh2eVM7uVA",
+          "questions": 1,
+          "graded": 0,
+          "verify": 0,
+          "pending": true
+        }
+      ]
+    }
+  ]
+}

@@ -15,6 +15,7 @@
 
 import { parseQuery, searchExams, highlightRanges } from './search.js';
 import { store } from './store.js';
+import { initBatches } from './batches.js';
 
 /**
  * Forms per page: fifty, on every screen — the same fifties the range chips
@@ -1548,6 +1549,13 @@ async function boot() {
     state.byNumber = new Map(state.ordered.map((e) => [e.n, e]));
 
     renderMeta(data.meta);
+    // The new batches have a switch of their own: a fault there must never cost
+    // the student the main list.
+    try {
+      initBatches(data.batches);
+    } catch (error) {
+      console.error('[batches] could not start:', error);
+    }
     bindEvents();
     readStateFromUrl();
     el.search.value = state.q;

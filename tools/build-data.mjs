@@ -25,6 +25,8 @@ const OUT_FILE = path.join(ROOT, 'assets', 'data', 'exams.json');
 const REPORT_FILE = path.join(ROOT, 'data', 'build-report.json');
 /** The teacher's shortlist of the sections that recur most in the real exam. */
 const PRIORITY_FILE = path.join(SOURCE_DIR, 'priority.json');
+/** Batches of new sections with their own numbering («الجديد في الأكثر تكرارًا»). */
+const BATCHES_FILE = path.join(SOURCE_DIR, 'batches.json');
 const EOL = '\n';
 
 /* -------------------------------------------------------------------------- */
@@ -456,6 +458,87 @@ function readPriority() {
   };
 }
 
+/* -------------------------------------------------------------------------- */
+/* New batches                                                                 */
+/*                                                                             */
+/* `data/source/batches.json` carries sections published apart from the main  */
+/* numbered list — e.g. the sections collected from the 6 December exam        */
+/* changes. Each batch keeps the numbering of its own Word file (1…N), so it is  */
+/* never merged into `exams`: the home page shows it in its own box. A section  */
+/* with no form yet (too few questions) is kept, without a link, so the box     */
+/* numbers match the file.                                                     */
+/* -------------------------------------------------------------------------- */
+
+function readBatches(issues) {
+  if (!fs.existsSync(BATCHES_FILE)) return [];
+  let raw;
+  try {
+    raw = JSON.parse(fs.readFileSync(BATCHES_FILE, 'utf8'));
+  } catch (error) {
+    console.warn(`   ! batches.json is not valid JSON — ignored (${error.message})`);
+    return [];
+  }
+  const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+  const clean = (text) => String(text ?? '').replace(/\s+/g, ' ').trim();
+  const out = [];
+  for (const batch of Array.isArray(raw?.batches) ? raw.batches : []) {
+    const id = String(batch?.id ?? '');
+    const title = clean(batch?.title);
+    if (!/^[a-z0-9-]+$/.test(id) || !title) {
+      issues.push({ where: `batch ${id || '?'}`, reason: 'invalid-batch' });
+      continue;
+    }
+    const seen = new Set();
+    const items = [];
+    for (const row of Array.isArray(batch.sections) ? batch.sections : []) {
+      const where = `batch ${id} section ${row?.n ?? '?'}`;
+      const n = Number(row?.n);
+      const t = clean(row?.title);
+      if (!Number.isInteger(n) || n <= 0 || !t || seen.has(n)) {
+        issues.push({ where, reason: 'invalid-batch-section', value: row?.n });
+        continue;
+      }
+      seen.add(n);
+      const item = { n, t };
+      if (row.url != null) {
+        const canonical = safeHttpsUrl(row.url);
+        if (!canonical) {
+          issues.push({ where, reason: 'invalid-or-insecure-url', value: row.url });
+          continue;
+        }
+        const formMatch = canonical.match(GOOGLE_FORM_RE);
+        if (formMatch) item.f = formMatch[1];
+        else item.u = canonical;
+        const short = safeHttpsUrl(row.short);
+        const shortMatch = short ? short.match(SHORT_RE) : null;
+        if (shortMatch) item.s = shortMatch[1];
+        else if (short) item.su = short;
+        const q = Number(row.questions);
+        if (Number.isInteger(q) && q > 0) item.q = q;
+        const v = Number(row.verify);
+        if (Number.isInteger(v) && v > 0) item.v = v;
+      }
+      if (row.pending) item.pd = 1;
+      items.push(item);
+    }
+    if (!items.some((i) => i.f || i.u)) continue;
+    items.sort((a, b) => a.n - b.n);
+    out.push({
+      id,
+      t: title,
+      label: clean(batch.label) || null,
+      tag: clean(batch.tag) || null,
+      blurb: clean(batch.blurb) || null,
+      note: clean(batch.note) || null,
+      date: ISO_DATE.test(batch.date || '') ? batch.date : null,
+      updated: ISO_DATE.test(batch.updated || '') ? batch.updated : null,
+      sections: items.length,
+      items,
+    });
+  }
+  return out;
+}
+
 function findSourceFile() {
   if (!fs.existsSync(SOURCE_DIR)) {
     throw new Error(`Source directory not found: ${SOURCE_DIR}`);
@@ -464,8 +547,9 @@ function findSourceFile() {
     .readdirSync(SOURCE_DIR)
     .filter((f) => f.toLowerCase().endsWith('.json'))
     .map((f) => path.join(SOURCE_DIR, f))
-    // The priority shortlist lives here too, but it is not a forms export.
-    .filter((f) => f !== PRIORITY_FILE);
+    // The priority shortlist and the new batches live here too, but neither is
+    // a forms export.
+    .filter((f) => f !== PRIORITY_FILE && f !== BATCHES_FILE);
 
   if (!candidates.length) {
     throw new Error(`No .json export found in ${SOURCE_DIR}`);
@@ -554,6 +638,8 @@ function main() {
 
   exams.sort((a, b) => a.n - b.n);
 
+  const batches = readBatches(issues);
+
   const numbers = exams.map((e) => e.n);
   const min = numbers.length ? Math.min(...numbers) : 0;
   const max = numbers.length ? Math.max(...numbers) : 0;
@@ -591,7 +677,11 @@ function main() {
   // The content last changed when the export was produced or when the shortlist
   // was revised, whichever came later. ISO dates sort as plain strings.
   const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
-  const contentDates = [raw?.generated, priorityCount ? priority.updated : null].filter(
+  const contentDates = [
+    raw?.generated,
+    priorityCount ? priority.updated : null,
+    ...batches.map((b) => b.updated),
+  ].filter(
     (d) => typeof d === 'string' && ISO_DATE.test(d),
   );
   const lastUpdated = contentDates.length ? contentDates.sort().at(-1) : null;
@@ -624,6 +714,7 @@ function main() {
       builtAt: new Date().toISOString().slice(0, 10),
     },
     exams,
+    batches,
   };
 
   fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
@@ -646,6 +737,12 @@ function main() {
       flagged: priorityCount,
       unknown: priorityUnknown,
     },
+    batches: batches.map((b) => ({
+      id: b.id,
+      title: b.t,
+      sections: b.sections,
+      forms: b.items.filter((i) => i.f || i.u).length,
+    })),
     outputBytes: fs.statSync(OUT_FILE).size,
     ranges,
   };
@@ -658,6 +755,7 @@ function main() {
   for (const i of issues) console.log(`   ! ${i.where} — ${i.reason} ${i.value ?? ''}`);
   console.log(`priority    : ${priorityCount} flagged "${priority.label}"`);
   for (const n of priorityUnknown) console.log(`   ! priority ${n} — no published form with that number`);
+  for (const b of report.batches) console.log(`batch       : ${b.id} «${b.title}» — ${b.forms} forms / ${b.sections} sections`);
   console.log(`ranges      : ${ranges.map((r) => `${r.from}-${r.to}(${r.count})`).join(' ')}`);
   console.log(`output      : assets/data/exams.json  (${(report.outputBytes / 1024).toFixed(1)} KB)`);
 

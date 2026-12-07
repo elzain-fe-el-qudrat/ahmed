@@ -10,7 +10,15 @@
     "flagged": 158,
     "unknown": []
   },
-  "outputBytes": 65456,
+  "batches": [
+    {
+      "id": "6dec",
+      "title": "الأقسام الجديدة بتاريخ ٦ ديسمبر",
+      "sections": 24,
+      "forms": 23
+    }
+  ],
+  "outputBytes": 69343,
   "ranges": [
     {
       "from": 1,

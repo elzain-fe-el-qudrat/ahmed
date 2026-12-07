@@ -4032,3 +4032,121 @@ a.tile:not([href]) {
     margin-inline: 0;
   }
 }
+
+/* --------------------------------------------------------------------------
+   New batches — «الأكثر تكرارًا الجديد ٦ ديسمبر» (assets/js/batches.js)
+   A batch keeps its own numbering (1…N, as in its Word file). It has a switch
+   next to the shortlist's, styled the same, and a tile beside the shortlist's
+   tile; pressing either shows the batch in place of the list.
+   -------------------------------------------------------------------------- */
+
+.nav a[hidden] {
+  display: none;
+}
+
+/* Two headline tiles share a row on a wide screen; stacked below that. */
+@media (min-width: 1000px) {
+  .quick__grid--new .tile--key {
+    grid-column: span 2;
+  }
+}
+
+/* While a batch is shown, the list's own parts step aside. */
+.is-batch #examGrid,
+.is-batch #pager,
+.is-batch .ranges,
+.is-batch #activeFilters,
+.is-batch #emptyState,
+.is-batch #keyHint,
+.is-batch #resultCount,
+.is-batch .toolbar__controls,
+.is-batch #filterTrigger {
+  display: none;
+}
+
+/* The shortlist's switch reads as off while the batch is what is on screen. */
+.is-batch #keyToggle[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+  color: var(--accent-tint-ink);
+  box-shadow: none;
+}
+
+.is-batch #keyToggle[aria-pressed="true"] .keybar__count {
+  background: var(--surface);
+  color: inherit;
+}
+
+.batch-view[hidden],
+.batch-view__panel[hidden],
+.result-count--new[hidden],
+.keybar__hint--new[hidden] {
+  display: none;
+}
+
+.batch-head {
+  display: grid;
+  gap: var(--sp-1);
+  margin-block-end: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  background: linear-gradient(135deg, var(--accent-soft), transparent 70%), var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+  border-radius: var(--r-lg);
+}
+
+.batch-head__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-md);
+  color: var(--accent-tint-ink);
+}
+
+.batch-head__title b {
+  font-weight: 700;
+}
+
+.batch-head__tag {
+  padding: 1px 10px;
+  border-radius: var(--r-full);
+  background: var(--pine-700);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--gold-200);
+}
+
+.batch-head__note {
+  max-width: 90ch;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+  color: var(--ink-2);
+}
+
+/* On a batch card: the «needs confirming» flag in gold, «still collecting» in grey. */
+.card__key--verify {
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+}
+
+.card__pending {
+  color: var(--ink-3);
+}
+
+.card__pending .icon {
+  width: 13px;
+  height: 13px;
+}
+
+.card--new .card__copy.is-copied {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* forms.html: a batch section kept for its number only. */
+.index-list__file {
+  flex: none;
+  margin-inline-start: auto;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}

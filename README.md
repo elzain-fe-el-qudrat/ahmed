@@ -184,6 +184,37 @@ What the site does with the flag:
 Deleting `priority.json` is a supported state: `meta.priority` becomes `null` and every
 one of those affordances hides itself rather than showing an empty promise.
 
+### New batches — «الأكثر تكرارًا الجديد»
+
+Sections published apart from the numbered list (the first is «الأقسام الجديدة بتاريخ ٦
+ديسمبر», 24 sections / 23 forms) live in **`data/source/batches.json`**. Each batch keeps
+the numbering of its own Word file (1…N), so it never joins `exams` and never shares a
+number or a progress tick with the main list. `build-data.mjs` validates it into `batches`
+in `exams.json`, and `assets/js/batches.js` gives each batch:
+
+- a **switch** next to «الأكثر تكرارًا» in the bar under «النماذج», in the same style
+  (its `label`, e.g. «الأكثر تكرارًا الجديد ٦ ديسمبر», and its form count), and a **tile**
+  beside the shortlist's tile at the top of the page;
+- pressing either shows the batch **in place of the list**, as the same cards («جديد 7»
+  instead of «نموذج 7»); pressing again — or any control of the list: search, status,
+  groups, the shortlist switch, the quick tiles — brings the list back. While shown, the
+  section carries `is-batch` and the stylesheet hides the list's parts; app.js is not
+  involved;
+- `#new` opens it (the «الجديد» header link), `#new-<id>-<n>` also lights one card
+  (`forms.html` links there);
+- its own «مُنجز» ticks in localStorage (`alzain-qudurat:batches:v1`).
+
+| Field (per section) | Meaning |
+|---|---|
+| `n`, `title` | the number and name as in the batch's Word file |
+| `url`, `short` | the form; leave both out for a section with no form yet (shown «في الملف فقط») |
+| `questions`, `verify` | questions in the form; how many carry «إجابة تحتاج تأكيدًا» |
+| `pending` | «جارٍ تجميعه» — the section is still being collected |
+
+To add a batch, append it to `batches` and run `npm run build`. The batch's `updated` date
+counts as a content update (the hero date and `dateModified` follow it). The 6 December
+file is generated from the forms' data by `الزين في القدرات/_أدوات/الأقسام الجديدة 6 ديسمبر/gen_batches.py`.
+
 ### Checking that the forms are still live
 
 ```bash
