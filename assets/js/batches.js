@@ -111,7 +111,7 @@ function icon(id, extra = '') {
 /** Everything on a card that depends on its tick. */
 function paintCard(node, batch, item) {
   const done = ticked(batch.id, item.n);
-  const name = `القسم ${number(item.n)} من الأقسام الجديدة`;
+  const name = `القسم ${number(item.n)} من ${item.o ? 'الأكثر تكرارًا' : 'الأقسام الجديدة'}`;
   node.classList.toggle('card--done', done);
 
   const toggle = node.querySelector('.card__toggle');
@@ -141,10 +141,12 @@ function buildCard(template, batch, item) {
   node.id = `new-${batch.id}-${item.n}`;
 
   // «جديد 7» rather than «نموذج 7»: the main list has a نموذج 7 of its own.
+  // A «الأكثر تكرارًا» section (item.o) keeps its number there: «قسم 61».
   const numberNode = node.querySelector('.card__number');
   const digits = numberNode.querySelector('b');
   digits.textContent = number(item.n);
-  numberNode.replaceChildren('جديد ', digits);
+  numberNode.replaceChildren(item.o ? 'قسم ' : 'جديد ', digits);
+  if (item.o) node.classList.add('card--old');
 
   node.querySelector('.card__title').textContent = item.t;
   node.querySelector('.card__fav')?.remove(); // favourites belong to the main list
@@ -171,6 +173,9 @@ function buildCard(template, batch, item) {
       h('span', { class: 'card__pending' }, icon('i-clock'), h('span', { text: 'جارٍ تجميعه' })),
     );
   }
+  if (item.o) {
+    meta.querySelector('[data-meta="status"]').before(h('span', { class: 'card__from', text: 'من الأكثر تكرارًا' }));
+  }
 
   const cta = node.querySelector('.card__cta');
   const copy = node.querySelector('.card__copy');
@@ -186,7 +191,7 @@ function buildCard(template, batch, item) {
     cta.addEventListener('auxclick', (event) => {
       if (event.button === 1) opened();
     });
-    copy.setAttribute('aria-label', `نسخ رابط القسم ${number(item.n)} من الأقسام الجديدة`);
+    copy.setAttribute('aria-label', `نسخ رابط القسم ${number(item.n)} من ${item.o ? 'الأكثر تكرارًا' : 'الأقسام الجديدة'}`);
     copy.title = 'نسخ رابط النموذج';
     copy.addEventListener('click', async () => {
       const link = shortUrl(item);

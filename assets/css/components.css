@@ -4138,6 +4138,16 @@ a.tile:not([href]) {
   height: 13px;
 }
 
+/* A «الأكثر تكرارًا» section shown in the batch under its number there. */
+.card__from {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+  font-size: 0.78em;
+  font-weight: 600;
+}
+
 .card--new .card__copy.is-copied {
   border-color: var(--accent);
   color: var(--accent);

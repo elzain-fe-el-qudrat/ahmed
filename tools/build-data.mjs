@@ -519,6 +519,7 @@ function readBatches(issues) {
         if (Number.isInteger(v) && v > 0) item.v = v;
       }
       if (row.pending) item.pd = 1;
+      if (row.old) item.o = 1; // a «الأكثر تكرارًا» section, kept under its number there
       items.push(item);
     }
     if (!items.some((i) => i.f || i.u)) continue;
